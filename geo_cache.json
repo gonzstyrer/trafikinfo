@@ -1,87 +1,87 @@
 {
-    "photon:aggersundvej, løgstør, danmark":  {
-                                                  "lon":  9.28091,
-                                                  "vej":  "Aggersundvej",
-                                                  "lat":  56.97105,
-                                                  "by":  "Løgstør"
-                                              },
-    "photon:amerikavej, hobro, danmark":  {
-                                              "lon":  9.81702,
-                                              "vej":  "Amerikavej",
-                                              "lat":  56.63315,
-                                              "by":  "Hobro"
-                                          },
-    "photon:assenbækvej, vester hjermitslev, danmark":  {
-                                                            "lon":  9.75844,
-                                                            "vej":  "Assenbækvej",
-                                                            "lat":  57.286,
-                                                            "by":  "Vester Hjermitslev"
-                                                        },
-    "photon:ferslev byvej, ferslev, danmark":  {
-                                                   "lon":  9.89271,
-                                                   "vej":  "Ferslev Byvej",
-                                                   "lat":  56.95382,
-                                                   "by":  "Ferslev"
-                                               },
-    "photon:ferslev byvej, volsted, danmark":  {
-                                                   "lon":  9.89271,
-                                                   "vej":  "Ferslev Byvej",
-                                                   "lat":  56.95382,
-                                                   "by":  "Ferslev"
-                                               },
-    "photon:gislumvej, aars, danmark":  {
-                                            "lon":  9.51384,
-                                            "vej":  "Gislumvej",
-                                            "lat":  56.79004,
-                                            "by":  "Aars"
-                                        },
-    "photon:holtevej, sulsted, danmark":  {
-                                              "lon":  9.94683,
-                                              "vej":  "Holtevej",
-                                              "lat":  57.16714,
-                                              "by":  "Sulsted"
-                                          },
-    "photon:høje støvring, støvring, danmark":  {
-                                                    "lon":  9.8298,
-                                                    "vej":  "Høje Støvring",
-                                                    "lat":  56.86977,
-                                                    "by":  "Støvring"
-                                                },
-    "photon:l.p. houmøllersvej, frederikshavn, danmark":  {
-                                                              "lon":  10.50892,
-                                                              "vej":  "L.P. Houmøllers Vej",
-                                                              "lat":  57.42186,
-                                                              "by":  "Frederikshavn"
-                                                          },
-    "photon:mosevej, hundborg, danmark":  {
-                                              "lon":  8.51315,
-                                              "vej":  "Mosevej",
-                                              "lat":  56.92681,
-                                              "by":  "Hundborg"
-                                          },
-    "photon:møllehus allé, frederikshavn, danmark":  {
-                                                         "lon":  10.51061,
-                                                         "vej":  "Møllehus Alle",
-                                                         "lat":  57.42117,
-                                                         "by":  "Frederikshavn"
-                                                     },
-    "photon:nestorvej, aalborg, danmark":  {
-                                               "lon":  9.90705,
-                                               "vej":  "Nestorvej",
-                                               "lat":  57.01623,
-                                               "by":  "Aalborg"
-                                           },
-    "photon:smedevej, vårst, danmark":  null,
-    "photon:tradsvejen, ravnkilde, danmark":  {
-                                                  "lon":  9.76084,
-                                                  "vej":  "Tradsvejen",
-                                                  "lat":  56.76706,
-                                                  "by":  "Ravnkilde"
-                                              },
-    "photon:vestergade, hjallerup, danmark":  {
-                                                  "lon":  10.12197,
-                                                  "vej":  "Vestergade",
-                                                  "lat":  57.17188,
-                                                  "by":  "Hjallerup"
-                                              }
+  "photon:aggersundvej, løgstør, danmark": {
+    "lon": 9.28091,
+    "vej": "Aggersundvej",
+    "lat": 56.97105,
+    "by": "Løgstør"
+  },
+  "photon:amerikavej, hobro, danmark": {
+    "lon": 9.81702,
+    "vej": "Amerikavej",
+    "lat": 56.63315,
+    "by": "Hobro"
+  },
+  "photon:assenbækvej, vester hjermitslev, danmark": {
+    "lon": 9.75844,
+    "vej": "Assenbækvej",
+    "lat": 57.286,
+    "by": "Vester Hjermitslev"
+  },
+  "photon:ferslev byvej, ferslev, danmark": {
+    "lon": 9.89271,
+    "vej": "Ferslev Byvej",
+    "lat": 56.95382,
+    "by": "Ferslev"
+  },
+  "photon:ferslev byvej, volsted, danmark": {
+    "lon": 9.89271,
+    "vej": "Ferslev Byvej",
+    "lat": 56.95382,
+    "by": "Ferslev"
+  },
+  "photon:gislumvej, aars, danmark": {
+    "lon": 9.51384,
+    "vej": "Gislumvej",
+    "lat": 56.79004,
+    "by": "Aars"
+  },
+  "photon:høje støvring, støvring, danmark": {
+    "lon": 9.8298,
+    "vej": "Høje Støvring",
+    "lat": 56.86977,
+    "by": "Støvring"
+  },
+  "photon:holtevej, sulsted, danmark": {
+    "lon": 9.94683,
+    "vej": "Holtevej",
+    "lat": 57.16714,
+    "by": "Sulsted"
+  },
+  "photon:l.p. houmøllersvej, frederikshavn, danmark": {
+    "lon": 10.50892,
+    "vej": "L.P. Houmøllers Vej",
+    "lat": 57.42186,
+    "by": "Frederikshavn"
+  },
+  "photon:møllehus allé, frederikshavn, danmark": {
+    "lon": 10.51061,
+    "vej": "Møllehus Alle",
+    "lat": 57.42117,
+    "by": "Frederikshavn"
+  },
+  "photon:mosevej, hundborg, danmark": {
+    "lon": 8.51315,
+    "vej": "Mosevej",
+    "lat": 56.92681,
+    "by": "Hundborg"
+  },
+  "photon:nestorvej, aalborg, danmark": {
+    "lon": 9.90705,
+    "vej": "Nestorvej",
+    "lat": 57.01623,
+    "by": "Aalborg"
+  },
+  "photon:smedevej, vårst, danmark": null,
+  "photon:tradsvejen, ravnkilde, danmark": {
+    "lon": 9.76084,
+    "vej": "Tradsvejen",
+    "lat": 56.76706,
+    "by": "Ravnkilde"
+  },
+  "photon:vestergade, hjallerup, danmark": {
+    "lon": 10.12197,
+    "vej": "Vestergade",
+    "lat": 57.17188,
+    "by": "Hjallerup"
+  }
 }
