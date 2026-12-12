@@ -1,0 +1,69 @@
+name: Opdater NT Trafikinfo & udgiv til GitHub Pages
+
+on:
+  # Kører :05 hver time kl. 04:05-16:05 UTC, så den dækker 06:05-17:05 dansk tid
+  # både i vintertid (UTC+1) og sommertid (UTC+2). Scriptet tjekker selv dansk tid (06-17).
+  schedule:
+    - cron: '5 4-16 * * *'
+  # Mulighed for at køre manuelt når som helst fra fanen "Actions" på GitHub
+  workflow_dispatch:
+  # Udgiv også ved manuel push til main
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-nt-trafikinfo
+  cancel-in-progress: false
+
+jobs:
+  opdater-og-udgiv:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hent repository
+        uses: actions/checkout@v4
+
+      - name: Hent friske data fra NT Trafikinfo
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "schedule") {
+            ./scripts/opdater_data.ps1 -OnlyWithinSchedule
+          } else {
+            ./scripts/opdater_data.ps1
+          }
+
+      - name: Gem opdaterede data (data.js & geo_cache.json) i repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js geo_cache.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Opdater NT trafikinfo [skip ci]"
+            git push
+          else
+            echo "Ingen ændringer i data."
+          fi
+
+      - name: Konfigurér GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Klargør filer til GitHub Pages
+        run: |
+          mkdir -p _site
+          cp index.html data.js .nojekyll _site/
+
+      - name: Upload Pages-artefakt
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Udgiv til GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

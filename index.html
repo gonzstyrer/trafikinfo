@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NT Trafikinfo — Vejarbejde &amp; Omkørsler (Nordjylland)</title>
+  <!-- Leaflet (rigtigt OpenStreetMap gadekort når online; falder automatisk tilbage til offline Nordjylland-kort) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --primary: #0f4c81;
+      --primary-fg: #ffffff;
+      --secondary: #f1f5f9;
+      --link: #0369a1;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --warn-border: #fcd34d;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --border: #334155;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #38bdf8;
+        --primary-fg: #0f172a;
+        --secondary: #0f172a;
+        --link: #38bdf8;
+        --warn: #f59e0b;
+        --warn-bg: rgba(245, 158, 11, 0.16);
+        --warn-border: rgba(245, 158, 11, 0.4);
+        --ok: #4ade80;
+        --ok-bg: rgba(74, 222, 128, 0.15);
+        --ok-border: rgba(74, 222, 128, 0.35);
+        --shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    mark { background: var(--warn-bg); color: inherit; padding: 0 2px; border-radius: 3px; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 18px 16px 36px; display: flex; flex-direction: column; gap: 16px; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; color: var(--muted); }
+    .pill-status {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 500;
+      background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border);
+    }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card); color: var(--fg);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: border-color .15s, opacity .15s;
+    }
+    .btn:hover { border-color: var(--primary); text-decoration: none; }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn-primary:hover { opacity: 0.9; }
+    .hidden { display: none !important; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Filter grid */
+    .filter-panel { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .filter-grid { display: grid; grid-template-columns: 2fr 1.3fr 1.2fr; gap: 10px; }
+    @media (max-width: 720px) { .filter-grid { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%; font-size: 14px; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--primary); }
+
+    .filter-subrow {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px;
+    }
+    .filter-subrow select {
+      font-size: 12px; padding: 5px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--fg);
+    }
+    .check-label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+
+    /* Kommune chips */
+    .chips-header { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 12px; padding: 4px 11px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--fg);
+      cursor: pointer; transition: all .15s;
+    }
+    .chip:hover { border-color: var(--primary); }
+    .chip.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 600; }
+
+    /* Map section */
+    .map-card { overflow: hidden; display: flex; flex-direction: column; }
+    .map-toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 10px 14px; border-bottom: 1px solid var(--border);
+    }
+    .map-toolbar-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .map-toolbar-sub { font-size: 12px; font-weight: 400; color: var(--muted); }
+    #leafletMap { width: 100%; height: 460px; z-index: 1; }
+    @media (max-width: 640px) { #leafletMap { height: 370px; } }
+
+    .map-legend {
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+      padding: 8px 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted);
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+    .leg-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+    /* Custom Leaflet marker */
+    .nt-pin {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--warn); color: #ffffff;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+      transition: transform .15s ease;
+    }
+    .nt-pin:hover { transform: scale(1.15); }
+    .nt-pin.has-nt-map { box-shadow: 0 0 0 3px #16a34a, 0 2px 6px rgba(0, 0, 0, 0.35); }
+    .nt-pin.selected { transform: scale(1.22); box-shadow: 0 0 0 4px #0f4c81, 0 3px 10px rgba(0, 0, 0, 0.45); }
+
+    /* Leaflet popup content */
+    .leaflet-popup-content-wrapper { border-radius: 10px; }
+    .leaflet-popup-content { margin: 12px 14px; max-height: 300px; overflow-y: auto; font-size: 12.5px; color: #0f172a; }
+    .popup-header { font-weight: 700; font-size: 13.5px; margin-bottom: 2px; color: #0f172a; }
+    .popup-sub { font-size: 11.5px; color: #475569; margin-bottom: 8px; }
+    .popup-item { padding: 8px 0; border-top: 1px solid #e2e8f0; }
+    .popup-item:first-of-type { border-top: none; padding-top: 2px; }
+    .popup-item-title { font-weight: 700; margin-bottom: 3px; }
+    .popup-item-date { font-family: ui-monospace, monospace; font-size: 11px; color: #475569; margin-bottom: 4px; }
+    .popup-item-text { margin: 4px 0 6px; line-height: 1.4; }
+    .popup-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+    .popup-btn {
+      display: inline-block; padding: 4px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+      background: #0f4c81; color: #ffffff !important; text-decoration: none !important;
+    }
+    .popup-btn-sec {
+      display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+      background: #f1f5f9; color: #0f172a !important; border: 1px solid #cbd5e1; text-decoration: none !important; cursor: pointer;
+    }
+
+    /* Offline fallback SVG map */
+    #offlineMapWrap { position: relative; width: 100%; height: 420px; background: rgba(15, 76, 129, 0.06); overflow: hidden; }
+    #offlinePopup {
+      position: absolute; left: 12px; right: 12px; bottom: 12px; max-height: 65%;
+      background: var(--card); border: 2px solid var(--primary); border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2); overflow-y: auto; padding: 12px; z-index: 20;
+    }
+
+    /* Cards list */
+    .list-header { display: flex; justify-content: space-between; align-items: center; }
+    .list-header h2 { margin: 0; font-size: 15px; font-weight: 700; }
+    .cards { display: flex; flex-direction: column; gap: 10px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .card.highlight { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(15, 76, 129, 0.25); }
+    .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge { font-size: 12px; padding: 2px 9px; border-radius: 999px; font-weight: 600; }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .badge-loc {
+      font-size: 12px; padding: 2px 8px; border-radius: 6px; font-weight: 500;
+      background: var(--secondary); color: var(--fg); border: 1px solid var(--border); cursor: pointer;
+    }
+    .badge-loc:hover { border-color: var(--primary); }
+    .card-dates { text-align: right; font-size: 12px; color: var(--muted); font-family: ui-monospace, monospace; }
+    .card-title { margin: 0; font-size: 16px; font-weight: 700; }
+    .card-info { margin: 0; font-size: 14px; line-height: 1.55; }
+    .card-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .routes { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 12px; color: var(--muted); }
+    .route-tag {
+      font-family: ui-monospace, monospace; font-size: 12px; font-weight: 600;
+      padding: 2px 7px; border-radius: 5px; background: var(--bg); color: var(--fg); border: 1px solid var(--border);
+    }
+    .empty { padding: 36px 16px; text-align: center; color: var(--muted); }
+    .error-banner {
+      padding: 14px 16px; border-radius: 10px; background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--fg);
+      font-size: 13px;
+    }
+    footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>NT Trafikinfo — Vejarbejde &amp; Omkørsler</h1>
+        <div class="meta-row">
+          <span class="pill-status"><span class="dot-live"></span><span id="updatedLabel">Indlæser data...</span></span>
+          <span id="nextRefreshLabel">Auto-opdatering: kl. 06:00–17:00 (hver time)</span>
+          <span>· Kilde: <a href="https://www.ntrejse.dk/trafikinfo" target="_blank" rel="noopener noreferrer">ntrejse.dk/trafikinfo</a></span>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="reloadDataBtn" type="button" class="btn">↻ Genindlæs data</button>
+        <button id="copyBtn" type="button" class="btn">Kopiér liste</button>
+        <button id="resetBtn" type="button" class="btn hidden">Nulstil filtre</button>
+      </div>
+    </header>
+
+    <div id="missingDataBanner" class="error-banner hidden">
+      <strong>Ingen data fundet endnu:</strong> Filen <code>data.js</code> mangler eller kunne ikke indlæses. Kør workflowet under fanen <strong>Actions</strong> på GitHub for at opdatere data.
+    </div>
+
+    <!-- Search & Filters -->
+    <section class="panel filter-panel">
+      <div class="filter-grid">
+        <div class="field">
+          <label for="searchInput">Fritekstsøgning</label>
+          <input id="searchInput" type="search" placeholder="Søg på kommune, by, vej, stoppested eller rute..." />
+        </div>
+        <div class="field">
+          <label for="kommuneSelect">Kommune</label>
+          <select id="kommuneSelect"><option value="">Alle kommuner</option></select>
+        </div>
+        <div class="field">
+          <label for="bySelect">By</label>
+          <select id="bySelect"><option value="">Alle byer</option></select>
+        </div>
+      </div>
+
+      <div class="filter-subrow">
+        <label class="check-label">
+          <input id="onlyMapCheckbox" type="checkbox" />
+          <span id="onlyMapText">Kun opslag med officielt NT-kortlink</span>
+        </label>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <label for="sortSelect" style="color:var(--muted);">Sortér:</label>
+          <select id="sortSelect">
+            <option value="created">Nyeste oprettet først</option>
+            <option value="start">Nyeste startdato først</option>
+            <option value="oldest">Ældste først</option>
+            <option value="kommune">Kommune (A–Å)</option>
+            <option value="by">By (A–Å)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kommune Quick Chips -->
+    <section>
+      <div class="chips-header">
+        <span>Hurtigvalg efter kommune</span>
+        <strong id="resultSummary" style="color:var(--fg);">Indlæser...</strong>
+      </div>
+      <div id="kommuneChips" class="chips"></div>
+    </section>
+
+    <!-- Map -->
+    <section id="mapSection" class="panel map-card">
+      <div class="map-toolbar">
+        <div class="map-toolbar-title">
+          <span>Kort over Nordjylland</span>
+          <span id="mapPinCount" class="map-toolbar-sub"></span>
+        </div>
+        <div class="btn-row">
+          <button id="fitPinsBtn" type="button" class="btn">Tilpas til viste</button>
+          <button id="resetMapBtn" type="button" class="btn">Hele Nordjylland</button>
+        </div>
+      </div>
+
+      <div id="leafletMap"></div>
+      <div id="offlineMapWrap" class="hidden"></div>
+
+      <div class="map-legend">
+        <span class="leg-item"><span class="leg-dot" style="background:var(--warn);"></span>Vejarbejde / omkørsel (tal = flere opslag samme sted)</span>
+        <span class="leg-item"><span class="leg-dot" style="background:var(--warn);box-shadow:0 0 0 2.5px #16a34a;"></span>Har officielt NT-kortlink</span>
+        <span class="leg-item" style="margin-left:auto;">Klik på en prik for detaljer og kortlink</span>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section>
+      <div class="list-header" style="margin-bottom:10px;">
+        <h2>Alle matchende opslag</h2>
+        <span style="font-size:12px;color:var(--muted);">Klik på "Vis på kort" for at zoome til stedet</span>
+      </div>
+      <div id="resultsList" class="cards"></div>
+      <div id="emptyState" class="panel empty hidden">
+        <p style="margin:0 0 6px;font-weight:700;color:var(--fg);">Ingen opslag matcher dine filtre</p>
+        <p style="margin:0 0 12px;font-size:12px;">Prøv at rydde søgefeltet eller vælge en anden kommune/by.</p>
+        <button id="emptyResetBtn" type="button" class="btn btn-primary">Vis alle opslag</button>
+      </div>
+    </section>
+
+    <footer>
+      Data hentes automatisk fra Nordjyllands Trafikselskab hver time mellem kl. 06:00 og 17:00 (dansk tid) via GitHub Actions. Åbne browserfaner genindlæser automatisk <code>data.js</code> hvert 5. minut.
+    </footer>
+  </div>
+
+  <!-- Indlæs lokal data.js -->
+  <script src="data.js"></script>
+  <script>
+    let ALL_ITEMS = [];
+    let LAST_UPDATED_AT = null;
+    let leafletMap = null;
+    let leafletMarkersLayer = null;
+    let markerByClusterKey = new Map();
+    let useLeaflet = typeof window.L !== "undefined";
+
+    const state = {
+      search: "",
+      kommune: "",
+      by: "",
+      onlyMap: false,
+      sort: "created",
+      selectedClusterKey: null
+    };
+
+    const el = {
+      updatedLabel: document.getElementById("updatedLabel"),
+      nextRefreshLabel: document.getElementById("nextRefreshLabel"),
+      missingDataBanner: document.getElementById("missingDataBanner"),
+      searchInput: document.getElementById("searchInput"),
+      kommuneSelect: document.getElementById("kommuneSelect"),
+      bySelect: document.getElementById("bySelect"),
+      sortSelect: document.getElementById("sortSelect"),
+      onlyMapCheckbox: document.getElementById("onlyMapCheckbox"),
+      onlyMapText: document.getElementById("onlyMapText"),
+      kommuneChips: document.getElementById("kommuneChips"),
+      resultSummary: document.getElementById("resultSummary"),
+      mapPinCount: document.getElementById("mapPinCount"),
+      resultsList: document.getElementById("resultsList"),
+      emptyState: document.getElementById("emptyState"),
+      resetBtn: document.getElementById("resetBtn"),
+      emptyResetBtn: document.getElementById("emptyResetBtn"),
+      copyBtn: document.getElementById("copyBtn"),
+      reloadDataBtn: document.getElementById("reloadDataBtn"),
+      fitPinsBtn: document.getElementById("fitPinsBtn"),
+      resetMapBtn: document.getElementById("resetMapBtn"),
+      leafletMapDiv: document.getElementById("leafletMap"),
+      offlineMapWrap: document.getElementById("offlineMapWrap")
+    };
+
+    function escapeHtml(s) {
+      return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function normalizeStr(s) {
+      return (s || "").toLowerCase().replace(/å/g, "aa").replace(/æ/g, "ae").replace(/ø/g, "oe");
+    }
+
+    function highlight(text, q) {
+      const safe = escapeHtml(text);
+      const t = (q || "").trim();
+      if (!t) return safe;
+      try {
+        return safe.replace(new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi"), "<mark>$1</mark>");
+      } catch { return safe; }
+    }
+
+    function asArray(v) {
+      if (!v) return [];
+      return Array.isArray(v) ? v : [v];
+    }
+
+    function ingestDataObject(dataObj) {
+      if (!dataObj || !dataObj.items) {
+        el.missingDataBanner.classList.remove("hidden");
+        el.updatedLabel.textContent = "Ingen data indlæst";
+        ALL_ITEMS = [];
+        return false;
+      }
+      el.missingDataBanner.classList.add("hidden");
+      LAST_UPDATED_AT = dataObj.updatedAt || null;
+      el.updatedLabel.textContent = `Opdateret ${dataObj.updatedAtLabel || dataObj.updatedAt || "ukendt"}`;
+
+      ALL_ITEMS = asArray(dataObj.items).map(it => {
+        const byer = asArray(it.byer).filter(Boolean);
+        const routes = asArray(it.routes).filter(Boolean);
+        const lat = Number(it.lat) || 57.0488;
+        const lon = Number(it.lon) || 9.9217;
+        // Gruppér på geografisk punkt (afrundet til ~100 m) så prikker aldrig skjuler hinanden
+        const clusterKey = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+        return {
+          ...it,
+          byer: byer.length ? byer : ["Nordjylland"],
+          routes,
+          lat,
+          lon,
+          clusterKey
+        };
+      });
+
+      const withMapCount = ALL_ITEMS.filter(i => i.mapUrl || i.staticMapUrl).length;
+      el.onlyMapText.textContent = `Kun opslag med officielt NT-kortlink (${withMapCount})`;
+      updateNextScheduleHint();
+      return true;
+    }
+
+    function updateNextScheduleHint() {
+      const now = new Date();
+      const h = now.getHours();
+      if (h < 6) {
+        el.nextRefreshLabel.textContent = "Næste planlagte opdatering: i dag kl. 06:00 (06–17)";
+      } else if (h >= 17) {
+        el.nextRefreshLabel.textContent = "Næste planlagte opdatering: i morgen kl. 06:00 (06–17)";
+      } else {
+        const nextH = String(h + 1).padStart(2, "0");
+        el.nextRefreshLabel.textContent = `Næste planlagte opdatering: kl. ${nextH}:00 (06–17)`;
+      }
+    }
+
+    function reloadDataJs(manual = false) {
+      if (manual) el.reloadDataBtn.textContent = "↻ Henter...";
+      const oldScript = document.getElementById("dynamicDataScript");
+      if (oldScript) oldScript.remove();
+
+      const prevUpdated = LAST_UPDATED_AT;
+      const script = document.createElement("script");
+      script.id = "dynamicDataScript";
+      script.src = `data.js?t=${Date.now()}`;
+      script.onload = () => {
+        if (window.NT_TRAFIKINFO_DATA) {
+          const changed = window.NT_TRAFIKINFO_DATA.updatedAt !== prevUpdated;
+          ingestDataObject(window.NT_TRAFIKINFO_DATA);
+          if (changed || manual) render(false);
+        }
+        if (manual) {
+          el.reloadDataBtn.textContent = "✓ Genindlæst";
+          setTimeout(() => { el.reloadDataBtn.textContent = "↻ Genindlæs data"; }, 1500);
+        }
+      };
+      script.onerror = () => {
+        if (manual) {
+          el.reloadDataBtn.textContent = "Fejl ved indlæsning";
+          setTimeout(() => { el.reloadDataBtn.textContent = "↻ Genindlæs data"; }, 2000);
+        }
+      };
+      document.body.appendChild(script);
+    }
+
+    function matchesSearch(item, q) {
+      if (!q.trim()) return true;
+      const tokens = q.trim().split(/\s+/);
+      const hay = [item.title, item.kommune, item.byer.join(" "), item.routes.join(" "), item.info, item.dateLabel, item.spotLabel].join(" ");
+      const hayL = hay.toLowerCase();
+      const hayN = normalizeStr(hay);
+      return tokens.every(tok => hayL.includes(tok.toLowerCase()) || hayN.includes(normalizeStr(tok)));
+    }
+
+    function getFilteredItems() {
+      const items = ALL_ITEMS.filter(item => {
+        if (state.kommune && item.kommune !== state.kommune) return false;
+        if (state.by && !item.byer.includes(state.by)) return false;
+        if (state.onlyMap && !(item.mapUrl || item.staticMapUrl)) return false;
+        if (!matchesSearch(item, state.search)) return false;
+        return true;
+      });
+
+      items.sort((a, b) => {
+        if (state.sort === "created") return (b.createDate || "").localeCompare(a.createDate || "") || (b.startDate || "").localeCompare(a.startDate || "");
+        if (state.sort === "start") return (b.startDate || "").localeCompare(a.startDate || "") || (b.createDate || "").localeCompare(a.createDate || "");
+        if (state.sort === "oldest") return (a.createDate || "").localeCompare(b.createDate || "");
+        if (state.sort === "kommune") return (a.kommune || "").localeCompare(b.kommune || "", "da") || (b.createDate || "").localeCompare(a.createDate || "");
+        if (state.sort === "by") return (a.byer[0] || "").localeCompare(b.byer[0] || "", "da") || (b.createDate || "").localeCompare(a.createDate || "");
+        return 0;
+      });
+      return items;
+    }
+
+    function getClusters(items) {
+      const map = new Map();
+      items.forEach(it => {
+        if (!map.has(it.clusterKey)) {
+          map.set(it.clusterKey, {
+            clusterKey: it.clusterKey,
+            lat: it.lat,
+            lon: it.lon,
+            kommune: it.kommune,
+            label: it.byer[0],
+            items: []
+          });
+        }
+        map.get(it.clusterKey).items.push(it);
+      });
+      // Brug vejnavn i label hvis kun ét sted/vej
+      map.forEach(cl => {
+        if (cl.items.length === 1 && cl.items[0].spotLabel) cl.label = cl.items[0].spotLabel;
+      });
+      return Array.from(map.values());
+    }
+
+    function populateFilters() {
+      const komMap = new Map();
+      ALL_ITEMS.forEach(it => {
+        if (state.onlyMap && !(it.mapUrl || it.staticMapUrl)) return;
+        komMap.set(it.kommune, (komMap.get(it.kommune) || 0) + 1);
+      });
+      const kommuner = Array.from(komMap.entries()).sort((a, b) => a[0].localeCompare(b[0], "da"));
+
+      el.kommuneSelect.innerHTML = `<option value="">Alle kommuner (${kommuner.length})</option>` +
+        kommuner.map(([k, c]) => `<option value="${escapeHtml(k)}">${escapeHtml(k.replace(" Kommune", ""))} (${c})</option>`).join("");
+      if (kommuner.some(([k]) => k === state.kommune)) el.kommuneSelect.value = state.kommune;
+      else state.kommune = "";
+
+      const byMap = new Map();
+      ALL_ITEMS.forEach(it => {
+        if (state.kommune && it.kommune !== state.kommune) return;
+        if (state.onlyMap && !(it.mapUrl || it.staticMapUrl)) return;
+        it.byer.forEach(b => byMap.set(b, (byMap.get(b) || 0) + 1));
+      });
+      const byer = Array.from(byMap.entries()).sort((a, b) => a[0].localeCompare(b[0], "da"));
+      const byPlaceholder = state.kommune ? `Alle byer i ${state.kommune.replace(" Kommune", "")} (${byer.length})` : `Alle byer (${byer.length})`;
+      el.bySelect.innerHTML = `<option value="">${escapeHtml(byPlaceholder)}</option>` +
+        byer.map(([b, c]) => `<option value="${escapeHtml(b)}">${escapeHtml(b)} (${c})</option>`).join("");
+      if (byer.some(([b]) => b === state.by)) el.bySelect.value = state.by;
+      else state.by = "";
+
+      el.kommuneChips.innerHTML = [
+        `<button type="button" data-kommune="" class="chip ${state.kommune === "" ? "active" : ""}">Alle</button>`,
+        ...kommuner.map(([k, c]) => `<button type="button" data-kommune="${escapeHtml(k)}" class="chip ${state.kommune === k ? "active" : ""}">${escapeHtml(k.replace(" Kommune", ""))} (${c})</button>`)
+      ].join("");
+
+      el.kommuneChips.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.kommune = btn.getAttribute("data-kommune") || "";
+          state.by = "";
+          state.selectedClusterKey = null;
+          render(true);
+        });
+      });
+    }
+
+    function buildPopupHtml(cluster) {
+      return `
+        <div>
+          <div class="popup-header">${escapeHtml(cluster.label)}</div>
+          <div class="popup-sub">${escapeHtml(cluster.kommune)} · ${cluster.items.length} opslag</div>
+          ${cluster.items.map(item => {
+            const gmaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.areaQuery || item.byer[0] + ", Danmark")}`;
+            const ntLink = item.mapUrl || item.staticMapUrl;
+            return `
+              <div class="popup-item">
+                <div class="popup-item-title">${escapeHtml(item.title)}</div>
+                <div class="popup-item-date">Periode: ${escapeHtml(item.dateLabel)}${item.createDateLabel ? ` · Oprettet ${escapeHtml(item.createDateLabel)}` : ""}</div>
+                ${item.routes.length ? `<div class="popup-item-date">Ruter: ${escapeHtml(item.routes.join(", "))}</div>` : ""}
+                <div class="popup-item-text">${escapeHtml(item.info)}</div>
+                <div class="popup-actions">
+                  ${ntLink ? `<a class="popup-btn" href="${escapeHtml(ntLink)}" target="_blank" rel="noopener noreferrer">Åbn NT-kort ↗</a>` : ""}
+                  <a class="popup-btn-sec" href="${gmaps}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+                  <button type="button" class="popup-btn-sec" onclick="window.__scrollToCluster('${escapeHtml(cluster.clusterKey)}')">Vis i liste ↓</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    window.__scrollToCluster = function(clusterKey) {
+      state.selectedClusterKey = clusterKey;
+      highlightCards(clusterKey);
+      const card = el.resultsList.querySelector(`[data-cluster="${CSS.escape(clusterKey)}"]`);
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    // --- Leaflet Map ---
+    function initLeaflet() {
+      if (!useLeaflet) {
+        el.leafletMapDiv.classList.add("hidden");
+        el.offlineMapWrap.classList.remove("hidden");
+        return;
+      }
+      leafletMap = L.map("leafletMap", { scrollWheelZoom: true }).setView([57.12, 9.72], 8);
+
+      const esriTopo = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 18,
+        attribution: 'Tiles &copy; Esri'
+      });
+
+      const esriStreet = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 18,
+        attribution: 'Tiles &copy; Esri'
+      });
+
+      const osmDe = L.tileLayer("https://tile.openstreetmap.de/{z}/{x}/{y}.png", {
+        maxZoom: 18,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      });
+
+      const esriSat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 18,
+        attribution: 'Tiles &copy; Esri'
+      });
+
+      esriTopo.addTo(leafletMap);
+      L.control.layers({
+        "Vejkort (lyst)": esriTopo,
+        "Vejkort (farver)": esriStreet,
+        "OpenStreetMap": osmDe,
+        "Satellit": esriSat
+      }, null, { position: "topright" }).addTo(leafletMap);
+
+      leafletMarkersLayer = L.layerGroup().addTo(leafletMap);
+    }
+
+    function renderLeafletMarkers(items, autoFit) {
+      const clusters = getClusters(items);
+      el.mapPinCount.textContent = `(${clusters.length} markeringer · ${items.length} opslag)`;
+
+      if (!useLeaflet) {
+        renderOfflineSvgMap(clusters);
+        return;
+      }
+
+      leafletMarkersLayer.clearLayers();
+      markerByClusterKey.clear();
+
+      const bounds = [];
+      clusters.forEach(cl => {
+        bounds.push([cl.lat, cl.lon]);
+        const hasNt = cl.items.some(i => i.mapUrl || i.staticMapUrl);
+        const isSel = cl.clusterKey === state.selectedClusterKey;
+        const size = cl.items.length > 1 ? 28 : 22;
+
+        const icon = L.divIcon({
+          className: "",
+          iconSize: [size, size],
+          iconAnchor: [size / 2, size / 2],
+          popupAnchor: [0, -size / 2 - 2],
+          html: `<div class="nt-pin ${hasNt ? "has-nt-map" : ""} ${isSel ? "selected" : ""}" style="width:${size}px;height:${size}px;">${cl.items.length > 1 ? cl.items.length : ""}</div>`
+        });
+
+        const marker = L.marker([cl.lat, cl.lon], { icon })
+          .bindTooltip(`<strong>${escapeHtml(cl.label)}</strong><br/>${escapeHtml(cl.kommune.replace(" Kommune", ""))} (${cl.items.length} opslag)`, { direction: "top", offset: [0, -10] })
+          .bindPopup(buildPopupHtml(cl), { maxWidth: 340, minWidth: 240 });
+
+        marker.on("click", () => {
+          state.selectedClusterKey = cl.clusterKey;
+          highlightCards(cl.clusterKey);
+        });
+
+        marker.addTo(leafletMarkersLayer);
+        markerByClusterKey.set(cl.clusterKey, marker);
+      });
+
+      if (autoFit && bounds.length) {
+        if (bounds.length === 1) leafletMap.setView(bounds[0], 13);
+        else leafletMap.fitBounds(bounds, { padding: [45, 45], maxZoom: 13 });
+      }
+    }
+
+    // --- Offline SVG Map Fallback (hvis uden internet / blokeret CDN) ---
+    function renderOfflineSvgMap(clusters) {
+      const W = 760, H = 420;
+      const lonMin = 8.15, lonMax = 10.75, latMin = 56.55, latMax = 57.76;
+      const cosLat = Math.cos(57.15 * Math.PI / 180);
+      const scale = Math.min((W - 40) / ((lonMax - lonMin) * cosLat), (H - 40) / (latMax - latMin));
+      const ox = (W - (lonMax - lonMin) * cosLat * scale) / 2;
+      const oy = (H - (latMax - latMin) * scale) / 2;
+      const proj = (lon, lat) => [ox + (lon - lonMin) * cosLat * scale, oy + (latMax - lat) * scale];
+
+      const markersSvg = clusters.map(cl => {
+        const [x, y] = proj(cl.lon, cl.lat);
+        const hasNt = cl.items.some(i => i.mapUrl || i.staticMapUrl);
+        return `
+          <g class="off-pin" data-key="${escapeHtml(cl.clusterKey)}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})" style="cursor:pointer;">
+            <circle r="16" fill="transparent" />
+            ${hasNt ? `<circle r="12" fill="none" stroke="#16a34a" stroke-width="2.4" />` : ""}
+            <circle r="${cl.items.length > 1 ? 10 : 8}" fill="#d97706" stroke="#ffffff" stroke-width="2" />
+            ${cl.items.length > 1 ? `<text y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" style="pointer-events:none;">${cl.items.length}</text>` : ""}
+          </g>
+        `;
+      }).join("");
+
+      el.offlineMapWrap.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;display:block;">
+          <text x="14" y="24" font-size="12" fill="var(--muted)">Offline kortvisning (Nordjylland) – klik på en markering</text>
+          ${markersSvg}
+        </svg>
+        <div id="offlinePopup" class="hidden"></div>
+      `;
+
+      el.offlineMapWrap.querySelectorAll(".off-pin").forEach(g => {
+        g.addEventListener("click", () => {
+          const key = g.getAttribute("data-key");
+          const cl = clusters.find(c => c.clusterKey === key);
+          if (!cl) return;
+          state.selectedClusterKey = key;
+          highlightCards(key);
+          const pop = document.getElementById("offlinePopup");
+          pop.innerHTML = `<div style="display:flex;justify-content:flex-end;"><button type="button" class="btn" onclick="document.getElementById('offlinePopup').classList.add('hidden')">Luk ×</button></div>` + buildPopupHtml(cl);
+          pop.classList.remove("hidden");
+        });
+      });
+    }
+
+    function highlightCards(clusterKey) {
+      el.resultsList.querySelectorAll(".card").forEach(c => {
+        c.classList.toggle("highlight", Boolean(clusterKey && c.getAttribute("data-cluster") === clusterKey));
+      });
+    }
+
+    function render(autoFitMap = false) {
+      populateFilters();
+
+      const hasFilter = Boolean(state.search.trim() || state.kommune || state.by || state.onlyMap);
+      el.resetBtn.classList.toggle("hidden", !hasFilter);
+
+      const items = getFilteredItems();
+      el.resultSummary.textContent = `Viser ${items.length} af ${ALL_ITEMS.length} opslag`;
+
+      renderLeafletMarkers(items, autoFitMap);
+
+      if (items.length === 0) {
+        el.resultsList.innerHTML = "";
+        el.emptyState.classList.remove("hidden");
+        return;
+      }
+
+      el.emptyState.classList.add("hidden");
+      const q = state.search;
+
+      el.resultsList.innerHTML = items.map(item => {
+        const ntUrl = item.mapUrl || item.staticMapUrl;
+        const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.areaQuery || item.byer[0] + ", Danmark")}`;
+        const isHl = state.selectedClusterKey && item.clusterKey === state.selectedClusterKey;
+
+        return `
+          <article class="card ${isHl ? "highlight" : ""}" data-cluster="${escapeHtml(item.clusterKey)}">
+            <div class="card-top">
+              <div class="badges">
+                <span class="badge badge-warn">Vejarbejde / omkørsel</span>
+                <button type="button" class="badge-loc" data-pick-kommune="${escapeHtml(item.kommune)}">${highlight(item.kommune.replace(" Kommune", ""), q)}</button>
+                ${item.byer.map(b => `<button type="button" class="badge-loc" data-pick-kommune="${escapeHtml(item.kommune)}" data-pick-by="${escapeHtml(b)}">${highlight(b, q)}</button>`).join("")}
+                ${ntUrl ? `<span class="badge badge-ok">NT-kort</span>` : ""}
+              </div>
+              <div class="card-dates">
+                <div>Periode: ${escapeHtml(item.dateLabel)}</div>
+                ${item.createDateLabel ? `<div>Oprettet: ${escapeHtml(item.createDateLabel)}</div>` : ""}
+              </div>
+            </div>
+
+            <h3 class="card-title">${highlight(item.title, q)}</h3>
+            <p class="card-info">${highlight(item.info, q)}</p>
+
+            <div class="card-bottom">
+              <div class="routes">
+                <span>Ruter:</span>
+                ${item.routes.length ? item.routes.map(r => `<span class="route-tag">${highlight(r, q)}</span>`).join("") : "<span>–</span>"}
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn" data-show-cluster="${escapeHtml(item.clusterKey)}">Vis på kort</button>
+                ${item.mapUrl ? `<a class="btn btn-primary" href="${escapeHtml(item.mapUrl)}" target="_blank" rel="noopener noreferrer">Åbn NT-kort ↗</a>` : ""}
+                ${!item.mapUrl && item.staticMapUrl ? `<a class="btn btn-primary" href="${escapeHtml(item.staticMapUrl)}" target="_blank" rel="noopener noreferrer">Åbn NT-kort ↗</a>` : ""}
+                <a class="btn" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      el.resultsList.querySelectorAll("[data-pick-kommune]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.kommune = btn.getAttribute("data-pick-kommune") || "";
+          state.by = btn.getAttribute("data-pick-by") || "";
+          state.selectedClusterKey = null;
+          render(true);
+        });
+      });
+
+      el.resultsList.querySelectorAll("[data-show-cluster]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-show-cluster");
+          state.selectedClusterKey = key;
+          highlightCards(key);
+          document.getElementById("mapSection").scrollIntoView({ behavior: "smooth", block: "start" });
+          if (useLeaflet && markerByClusterKey.has(key)) {
+            const m = markerByClusterKey.get(key);
+            leafletMap.flyTo(m.getLatLng(), Math.max(leafletMap.getZoom(), 12), { duration: 0.6 });
+            setTimeout(() => m.openPopup(), 350);
+          }
+        });
+      });
+    }
+
+    function resetFilters() {
+      state.search = "";
+      state.kommune = "";
+      state.by = "";
+      state.onlyMap = false;
+      state.sort = "created";
+      state.selectedClusterKey = null;
+      el.searchInput.value = "";
+      el.onlyMapCheckbox.checked = false;
+      el.sortSelect.value = "created";
+      if (useLeaflet && leafletMap) leafletMap.setView([57.12, 9.72], 8);
+      render(false);
+    }
+
+    // Event bindings
+    el.searchInput.addEventListener("input", e => { state.search = e.target.value; render(false); });
+    el.kommuneSelect.addEventListener("change", e => { state.kommune = e.target.value; state.by = ""; state.selectedClusterKey = null; render(true); });
+    el.bySelect.addEventListener("change", e => { state.by = e.target.value; state.selectedClusterKey = null; render(true); });
+    el.sortSelect.addEventListener("change", e => { state.sort = e.target.value; render(false); });
+    el.onlyMapCheckbox.addEventListener("change", e => { state.onlyMap = e.target.checked; state.selectedClusterKey = null; render(true); });
+    el.resetBtn.addEventListener("click", resetFilters);
+    el.emptyResetBtn.addEventListener("click", resetFilters);
+    el.reloadDataBtn.addEventListener("click", () => reloadDataJs(true));
+
+    el.fitPinsBtn.addEventListener("click", () => {
+      if (!useLeaflet) return;
+      const pts = getClusters(getFilteredItems()).map(c => [c.lat, c.lon]);
+      if (pts.length === 1) leafletMap.setView(pts[0], 13);
+      else if (pts.length > 1) leafletMap.fitBounds(pts, { padding: [45, 45], maxZoom: 13 });
+    });
+
+    el.resetMapBtn.addEventListener("click", () => {
+      if (useLeaflet && leafletMap) leafletMap.setView([57.12, 9.72], 8);
+    });
+
+    el.copyBtn.addEventListener("click", async () => {
+      const items = getFilteredItems();
+      const text = `NT Trafikinfo – Vejarbejde & omkørsler (${items.length} opslag, ${el.updatedLabel.textContent})\n\n` +
+        items.map((it, i) =>
+          `${i + 1}. ${it.title} (${it.dateLabel})\n   Kommune: ${it.kommune} | By: ${it.byer.join(", ")} | Ruter: ${it.routes.join(", ")}\n   ${it.info}\n   Kort: ${it.mapUrl || it.staticMapUrl || "Intet NT-kort"}`
+        ).join("\n\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        el.copyBtn.textContent = "✓ Kopieret";
+        setTimeout(() => { el.copyBtn.textContent = "Kopiér liste"; }, 1600);
+      } catch {
+        el.copyBtn.textContent = "Kunne ikke kopiere";
+        setTimeout(() => { el.copyBtn.textContent = "Kopiér liste"; }, 1600);
+      }
+    });
+
+    // Automatisk genindlæsning af data.js hvert 5. minut mellem 06:00 og 17:59
+    setInterval(() => {
+      updateNextScheduleHint();
+      const h = new Date().getHours();
+      if (h >= 6 && h <= 17) {
+        reloadDataJs(false);
+      }
+    }, 5 * 60 * 1000);
+
+    // Init
+    initLeaflet();
+    ingestDataObject(window.NT_TRAFIKINFO_DATA);
+    render(false);
+  </script>
+</body>
+</html>
