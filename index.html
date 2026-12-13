@@ -118,6 +118,7 @@
       font-size: 12px; padding: 5px 8px; border-radius: 6px;
       border: 1px solid var(--border); background: var(--bg); color: var(--fg);
     }
+    .check-group { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
     .check-label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
 
     /* Kommune chips */
@@ -271,10 +272,16 @@
       </div>
 
       <div class="filter-subrow">
-        <label class="check-label">
-          <input id="onlyMapCheckbox" type="checkbox" />
-          <span id="onlyMapText">Kun opslag med officielt NT-kortlink</span>
-        </label>
+        <div class="check-group">
+          <label class="check-label">
+            <input id="onlyMapCheckbox" type="checkbox" />
+            <span id="onlyMapText">Kun opslag med officielt NT-kortlink</span>
+          </label>
+          <label class="check-label">
+            <input id="includeAalborgCheckbox" type="checkbox" checked />
+            <span id="includeAalborgText">Aalborg Kommune</span>
+          </label>
+        </div>
         <div style="display:flex;align-items:center;gap:6px;">
           <label for="sortSelect" style="color:var(--muted);">Sortér:</label>
           <select id="sortSelect">
@@ -354,6 +361,7 @@
       kommune: "",
       by: "",
       onlyMap: false,
+      includeAalborg: true,
       sort: "created",
       selectedClusterKey: null
     };
@@ -368,6 +376,8 @@
       sortSelect: document.getElementById("sortSelect"),
       onlyMapCheckbox: document.getElementById("onlyMapCheckbox"),
       onlyMapText: document.getElementById("onlyMapText"),
+      includeAalborgCheckbox: document.getElementById("includeAalborgCheckbox"),
+      includeAalborgText: document.getElementById("includeAalborgText"),
       kommuneChips: document.getElementById("kommuneChips"),
       resultSummary: document.getElementById("resultSummary"),
       mapPinCount: document.getElementById("mapPinCount"),
@@ -435,6 +445,8 @@
 
       const withMapCount = ALL_ITEMS.filter(i => i.mapUrl || i.staticMapUrl).length;
       el.onlyMapText.textContent = `Kun opslag med officielt NT-kortlink (${withMapCount})`;
+      const aalborgCount = ALL_ITEMS.filter(i => i.kommune === "Aalborg Kommune").length;
+      el.includeAalborgText.textContent = `Aalborg Kommune (${aalborgCount})`;
       updateNextScheduleHint();
       return true;
     }
@@ -493,6 +505,7 @@
     function getFilteredItems() {
       const items = ALL_ITEMS.filter(item => {
         if (state.kommune && item.kommune !== state.kommune) return false;
+        if (!state.includeAalborg && item.kommune === "Aalborg Kommune") return false;
         if (state.by && !item.byer.includes(state.by)) return false;
         if (state.onlyMap && !(item.mapUrl || item.staticMapUrl)) return false;
         if (!matchesSearch(item, state.search)) return false;
@@ -536,6 +549,7 @@
       const komMap = new Map();
       ALL_ITEMS.forEach(it => {
         if (state.onlyMap && !(it.mapUrl || it.staticMapUrl)) return;
+        if (!state.includeAalborg && it.kommune === "Aalborg Kommune") return;
         komMap.set(it.kommune, (komMap.get(it.kommune) || 0) + 1);
       });
       const kommuner = Array.from(komMap.entries()).sort((a, b) => a[0].localeCompare(b[0], "da"));
@@ -548,6 +562,7 @@
       const byMap = new Map();
       ALL_ITEMS.forEach(it => {
         if (state.kommune && it.kommune !== state.kommune) return;
+        if (!state.includeAalborg && it.kommune === "Aalborg Kommune") return;
         if (state.onlyMap && !(it.mapUrl || it.staticMapUrl)) return;
         it.byer.forEach(b => byMap.set(b, (byMap.get(b) || 0) + 1));
       });
@@ -746,7 +761,7 @@
     function render(autoFitMap = false) {
       populateFilters();
 
-      const hasFilter = Boolean(state.search.trim() || state.kommune || state.by || state.onlyMap);
+      const hasFilter = Boolean(state.search.trim() || state.kommune || state.by || state.onlyMap || !state.includeAalborg);
       el.resetBtn.classList.toggle("hidden", !hasFilter);
 
       const items = getFilteredItems();
@@ -831,10 +846,12 @@
       state.kommune = "";
       state.by = "";
       state.onlyMap = false;
+      state.includeAalborg = true;
       state.sort = "created";
       state.selectedClusterKey = null;
       el.searchInput.value = "";
       el.onlyMapCheckbox.checked = false;
+      el.includeAalborgCheckbox.checked = true;
       el.sortSelect.value = "created";
       if (useLeaflet && leafletMap) leafletMap.setView([57.12, 9.72], 8);
       render(false);
@@ -846,6 +863,7 @@
     el.bySelect.addEventListener("change", e => { state.by = e.target.value; state.selectedClusterKey = null; render(true); });
     el.sortSelect.addEventListener("change", e => { state.sort = e.target.value; render(false); });
     el.onlyMapCheckbox.addEventListener("change", e => { state.onlyMap = e.target.checked; state.selectedClusterKey = null; render(true); });
+    el.includeAalborgCheckbox.addEventListener("change", e => { state.includeAalborg = e.target.checked; state.selectedClusterKey = null; render(true); });
     el.resetBtn.addEventListener("click", resetFilters);
     el.emptyResetBtn.addEventListener("click", resetFilters);
     el.reloadDataBtn.addEventListener("click", () => reloadDataJs(true));
