@@ -1,10 +1,10 @@
 name: Opdater NT Trafikinfo & udgiv til GitHub Pages
 
 on:
-  # Kører :05 hver time kl. 04:05-16:05 UTC, så den dækker 06:05-17:05 dansk tid
-  # både i vintertid (UTC+1) og sommertid (UTC+2). Scriptet tjekker selv dansk tid (06-17).
+  # Kører på skævt minut (:37) for at undgå kø/forsinkelser ved :00/:05 på GitHub Actions.
+  # 04:37-16:37 UTC dækker 06:37-17:37 dansk tid i både vintertid og sommertid.
   schedule:
-    - cron: '5 4-16 * * *'
+    - cron: '37 4-16 * * *'
   # Mulighed for at køre manuelt når som helst fra fanen "Actions" på GitHub
   workflow_dispatch:
   # Udgiv også ved manuel push til main
@@ -32,12 +32,7 @@ jobs:
 
       - name: Hent friske data fra NT Trafikinfo
         shell: pwsh
-        run: |
-          if ("${{ github.event_name }}" -eq "schedule") {
-            ./scripts/opdater_data.ps1 -OnlyWithinSchedule
-          } else {
-            ./scripts/opdater_data.ps1
-          }
+        run: ./scripts/opdater_data.ps1
 
       - name: Gem opdaterede data (data.js & geo_cache.json) i repo
         run: |
