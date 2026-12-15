@@ -72,6 +72,12 @@
     "by": "Aalborg"
   },
   "photon:smedevej, vårst, danmark": null,
+  "photon:tokesvej, aars, danmark": {
+    "lat": 56.80283,
+    "lon": 9.51742,
+    "by": "Aars",
+    "vej": "Tokesvej"
+  },
   "photon:tradsvejen, ravnkilde, danmark": {
     "lon": 9.76084,
     "vej": "Tradsvejen",
