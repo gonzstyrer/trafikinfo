@@ -223,7 +223,9 @@
     .route-tag {
       font-family: ui-monospace, monospace; font-size: 12px; font-weight: 600;
       padding: 2px 7px; border-radius: 5px; background: var(--bg); color: var(--fg); border: 1px solid var(--border);
+      display: inline-block; transition: border-color .15s, color .15s;
     }
+    a.route-tag:hover { border-color: var(--primary); color: var(--link); text-decoration: none; }
     .empty { padding: 36px 16px; text-align: center; color: var(--muted); }
     .error-banner {
       padding: 14px 16px; border-radius: 10px; background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--fg);
@@ -415,6 +417,24 @@
       return Array.isArray(v) ? v : [v];
     }
 
+    function toIsoDate(s) {
+      if (!s) return "";
+      const str = String(s).trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(str)) return str.slice(0, 10);
+      const m = str.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+      if (m) return `${m[3]}-${m[1]}-${m[2]}`;
+      return str;
+    }
+
+    function toIsoDateTime(s) {
+      if (!s) return "";
+      const str = String(s).trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(str)) return str;
+      const m = str.match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}:\d{2}:\d{2}))?/);
+      if (m) return `${m[3]}-${m[1]}-${m[2]}T${m[4] || "00:00:00"}`;
+      return str;
+    }
+
     function ingestDataObject(dataObj) {
       if (!dataObj || !dataObj.items) {
         el.missingDataBanner.classList.remove("hidden");
@@ -435,6 +455,9 @@
         const clusterKey = `${lat.toFixed(3)},${lon.toFixed(3)}`;
         return {
           ...it,
+          startDateIso: toIsoDate(it.startDate),
+          endDateIso: toIsoDate(it.endDate),
+          createDateIso: toIsoDateTime(it.createDate),
           byer: byer.length ? byer : ["Nordjylland"],
           routes,
           lat,
@@ -513,11 +536,11 @@
       });
 
       items.sort((a, b) => {
-        if (state.sort === "created") return (b.createDate || "").localeCompare(a.createDate || "") || (b.startDate || "").localeCompare(a.startDate || "");
-        if (state.sort === "start") return (b.startDate || "").localeCompare(a.startDate || "") || (b.createDate || "").localeCompare(a.createDate || "");
-        if (state.sort === "oldest") return (a.createDate || "").localeCompare(b.createDate || "");
-        if (state.sort === "kommune") return (a.kommune || "").localeCompare(b.kommune || "", "da") || (b.createDate || "").localeCompare(a.createDate || "");
-        if (state.sort === "by") return (a.byer[0] || "").localeCompare(b.byer[0] || "", "da") || (b.createDate || "").localeCompare(a.createDate || "");
+        if (state.sort === "created") return (b.createDateIso || "").localeCompare(a.createDateIso || "") || (b.startDateIso || "").localeCompare(a.startDateIso || "");
+        if (state.sort === "start") return (b.startDateIso || "").localeCompare(a.startDateIso || "") || (b.createDateIso || "").localeCompare(a.createDateIso || "");
+        if (state.sort === "oldest") return (a.createDateIso || "").localeCompare(b.createDateIso || "");
+        if (state.sort === "kommune") return (a.kommune || "").localeCompare(b.kommune || "", "da") || (b.createDateIso || "").localeCompare(a.createDateIso || "");
+        if (state.sort === "by") return (a.byer[0] || "").localeCompare(b.byer[0] || "", "da") || (b.createDateIso || "").localeCompare(a.createDateIso || "");
         return 0;
       });
       return items;
@@ -588,6 +611,27 @@
       });
     }
 
+    function buildNtTrafikinfoUrl(item, routeOverride = null) {
+      const base = "https://www.ntrejse.dk/trafikinfo";
+      const params = new URLSearchParams();
+      const route = routeOverride || (item.routes && item.routes.length ? item.routes[0] : null);
+      if (route) {
+        params.set("search", route);
+        params.set("exactMatch", "1");
+      } else if (item.byer && item.byer.length) {
+        const cleanBy = item.byer[0].replace(/\s*\(.*\)$/, "").trim();
+        if (cleanBy && cleanBy !== "Nordjylland") params.set("search", cleanBy);
+      }
+      const todayIso = new Date().toISOString().slice(0, 10);
+      if (item.startDateIso && item.startDateIso > todayIso) {
+        params.set("date", item.startDateIso);
+      } else if (item.endDateIso && item.endDateIso < todayIso) {
+        params.set("date", item.endDateIso);
+      }
+      const qs = params.toString();
+      return qs ? `${base}?${qs}` : base;
+    }
+
     function buildPopupHtml(cluster) {
       return `
         <div>
@@ -596,6 +640,7 @@
           ${cluster.items.map(item => {
             const gmaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.areaQuery || item.byer[0] + ", Danmark")}`;
             const ntLink = item.mapUrl || item.staticMapUrl;
+            const ntInfoUrl = buildNtTrafikinfoUrl(item);
             return `
               <div class="popup-item">
                 <div class="popup-item-title">${escapeHtml(item.title)}</div>
@@ -604,6 +649,7 @@
                 <div class="popup-item-text">${escapeHtml(item.info)}</div>
                 <div class="popup-actions">
                   ${ntLink ? `<a class="popup-btn" href="${escapeHtml(ntLink)}" target="_blank" rel="noopener noreferrer">Åbn NT-kort ↗</a>` : ""}
+                  <a class="popup-btn-sec" href="${escapeHtml(ntInfoUrl)}" target="_blank" rel="noopener noreferrer" title="Åbner ruten direkte udfoldet på NT Trafikinfo">NT Trafikinfo ↗</a>
                   <a class="popup-btn-sec" href="${gmaps}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
                   <button type="button" class="popup-btn-sec" onclick="window.__scrollToCluster('${escapeHtml(cluster.clusterKey)}')">Vis i liste ↓</button>
                 </div>
@@ -780,6 +826,8 @@
 
       el.resultsList.innerHTML = items.map(item => {
         const ntUrl = item.mapUrl || item.staticMapUrl;
+        const ntInfoUrl = buildNtTrafikinfoUrl(item);
+        const ntInfoTitle = item.routes.length ? `Åbn rute ${item.routes[0]} direkte på NT Trafikinfo` : "Åbn på NT Trafikinfo";
         const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.areaQuery || item.byer[0] + ", Danmark")}`;
         const isHl = state.selectedClusterKey && item.clusterKey === state.selectedClusterKey;
 
@@ -804,10 +852,11 @@
             <div class="card-bottom">
               <div class="routes">
                 <span>Ruter:</span>
-                ${item.routes.length ? item.routes.map(r => `<span class="route-tag">${highlight(r, q)}</span>`).join("") : "<span>–</span>"}
+                ${item.routes.length ? item.routes.map(r => `<a class="route-tag" href="${escapeHtml(buildNtTrafikinfoUrl(item, r))}" target="_blank" rel="noopener noreferrer" title="Åbn rute ${escapeHtml(r)} direkte på NT Trafikinfo">${highlight(r, q)}</a>`).join("") : "<span>–</span>"}
               </div>
               <div class="btn-row">
                 <button type="button" class="btn" data-show-cluster="${escapeHtml(item.clusterKey)}">Vis på kort</button>
+                <a class="btn" href="${escapeHtml(ntInfoUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(ntInfoTitle)}">Se på NT Trafikinfo ↗</a>
                 ${item.mapUrl ? `<a class="btn btn-primary" href="${escapeHtml(item.mapUrl)}" target="_blank" rel="noopener noreferrer">Åbn NT-kort ↗</a>` : ""}
                 ${!item.mapUrl && item.staticMapUrl ? `<a class="btn btn-primary" href="${escapeHtml(item.staticMapUrl)}" target="_blank" rel="noopener noreferrer">Åbn NT-kort ↗</a>` : ""}
                 <a class="btn" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
@@ -883,7 +932,7 @@
       const items = getFilteredItems();
       const text = `NT Trafikinfo – Vejarbejde & omkørsler (${items.length} opslag, ${el.updatedLabel.textContent})\n\n` +
         items.map((it, i) =>
-          `${i + 1}. ${it.title} (${it.dateLabel})\n   Kommune: ${it.kommune} | By: ${it.byer.join(", ")} | Ruter: ${it.routes.join(", ")}\n   ${it.info}\n   Kort: ${it.mapUrl || it.staticMapUrl || "Intet NT-kort"}`
+          `${i + 1}. ${it.title} (${it.dateLabel})\n   Kommune: ${it.kommune} | By: ${it.byer.join(", ")} | Ruter: ${it.routes.join(", ")}\n   ${it.info}\n   Trafikinfo: ${buildNtTrafikinfoUrl(it)}\n   Kort: ${it.mapUrl || it.staticMapUrl || "Intet NT-kort"}`
         ).join("\n\n");
       try {
         await navigator.clipboard.writeText(text);

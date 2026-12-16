@@ -425,13 +425,36 @@ function Resolve-Location {
     }
 }
 
-function Format-DkDate {
-    param([string]$Iso)
-    if ([string]::IsNullOrWhiteSpace($Iso)) { return "" }
+function Format-IsoDate {
+    param($Value)
+    if ($null -eq $Value -or [string]::IsNullOrWhiteSpace("$Value")) { return "" }
+    if ($Value -is [DateTime]) { return $Value.ToString("yyyy-MM-dd") }
     try {
-        return ([DateTime]::Parse($Iso, [System.Globalization.CultureInfo]::InvariantCulture)).ToString("dd.MM.yyyy")
+        return ([DateTime]::Parse("$Value", [System.Globalization.CultureInfo]::InvariantCulture)).ToString("yyyy-MM-dd")
     } catch {
-        return $Iso
+        return "$Value"
+    }
+}
+
+function Format-IsoDateTime {
+    param($Value)
+    if ($null -eq $Value -or [string]::IsNullOrWhiteSpace("$Value")) { return "" }
+    if ($Value -is [DateTime]) { return $Value.ToString("yyyy-MM-ddTHH:mm:ss") }
+    try {
+        return ([DateTime]::Parse("$Value", [System.Globalization.CultureInfo]::InvariantCulture)).ToString("yyyy-MM-ddTHH:mm:ss")
+    } catch {
+        return "$Value"
+    }
+}
+
+function Format-DkDate {
+    param($Iso)
+    if ($null -eq $Iso -or [string]::IsNullOrWhiteSpace("$Iso")) { return "" }
+    if ($Iso -is [DateTime]) { return $Iso.ToString("dd.MM.yyyy") }
+    try {
+        return ([DateTime]::Parse("$Iso", [System.Globalization.CultureInfo]::InvariantCulture)).ToString("dd.MM.yyyy")
+    } catch {
+        return "$Iso"
     }
 }
 
@@ -559,17 +582,18 @@ foreach ($u in $RelevantUpdates) {
     $cleanText = ("$($u.contentText)" -replace "\r\n", " " -replace "\n", " " -replace "\s{2,}", " ").Trim()
     $loc = Resolve-Location -Headline "$($u.headline)" -ContentText $cleanText -MatchedSchedules $matchedSchedules
 
-    $startIso = if ($u.periodOfValidityStartDate) { "$($u.periodOfValidityStartDate)".Substring(0, [Math]::Min(10, "$($u.periodOfValidityStartDate)".Length)) } else { "" }
-    $endIso = if ($u.periodOfValidityEndDate) { "$($u.periodOfValidityEndDate)".Substring(0, [Math]::Min(10, "$($u.periodOfValidityEndDate)".Length)) } else { "" }
+    $startIso = Format-IsoDate $u.periodOfValidityStartDate
+    $endIso = Format-IsoDate $u.periodOfValidityEndDate
     $startDk = Format-DkDate $u.periodOfValidityStartDate
     $endDk = Format-DkDate $u.periodOfValidityEndDate
     $dateLabel = if ($startDk -and $endDk -and $startDk -ne $endDk) { "$startDk – $endDk" } elseif ($startDk) { $startDk } else { "" }
 
-    $createdIso = if ($u.createDate) { "$($u.createDate)" } else { $startIso }
+    $createdIso = if ($u.createDate) { Format-IsoDateTime $u.createDate } else { $startIso }
     $createdDk = ""
     if ($u.createDate) {
         try {
-            $createdDk = ([DateTime]::Parse($u.createDate, [System.Globalization.CultureInfo]::InvariantCulture)).ToString("dd.MM.yyyy kl. HH:mm")
+            $dtCreated = if ($u.createDate -is [DateTime]) { $u.createDate } else { [DateTime]::Parse("$($u.createDate)", [System.Globalization.CultureInfo]::InvariantCulture) }
+            $createdDk = $dtCreated.ToString("dd.MM.yyyy kl. HH:mm")
         } catch {}
     }
 
