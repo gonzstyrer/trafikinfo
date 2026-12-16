@@ -21,14 +21,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  opdater-og-udgiv:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  opdater:
     runs-on: ubuntu-latest
     steps:
       - name: Hent repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Hent friske data fra NT Trafikinfo
         shell: pwsh
@@ -41,7 +40,8 @@ jobs:
           git add data.js geo_cache.json
           if ! git diff --cached --quiet; then
             git commit -m "Opdater NT trafikinfo [skip ci]"
-            git push
+            git pull --rebase origin main
+            git push origin main
           else
             echo "Ingen ændringer i data."
           fi
@@ -59,6 +59,13 @@ jobs:
         with:
           path: _site
 
+  udgiv:
+    needs: opdater
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Udgiv til GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
