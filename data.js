@@ -1,15 +1,47 @@
-// Automatisk genereret af scripts/opdater_data.ps1 (15.12.2026 kl. 19:51 DK)
+// Automatisk genereret af scripts/opdater_data.ps1 (16.12.2026 kl. 16:36 DK)
 window.NT_TRAFIKINFO_DATA = {
-  "updatedAt": "2026-12-15T19:51:57",
-  "updatedAtLabel": "15.12.2026 kl. 19:51",
+  "updatedAt": "2026-12-16T16:36:04",
+  "updatedAtLabel": "16.12.2026 kl. 16:36",
   "sourceUrl": "https://www.ntrejse.dk/trafikinfo",
   "scheduleWindow": "06:00 - 17:00 dansk tid (hver time)",
-  "totalCount": 20,
+  "totalCount": 19,
   "items": [
     {
-      "id": "acc4df64-b0eb-4b06-95d1-4898d37dc869",
+      "id": "a306f90a-a445-436e-8bcb-c08c1d3a3a32",
+      "historyReference": "f228162f-40e5-44a2-9af7-0dcbfd1bd352",
+      "title": "Omkørsel Amerikavej",
+      "kommune": "Mariagerfjord Kommune",
+      "byer": [
+        "Hobro"
+      ],
+      "lat": 56.63315,
+      "lon": 9.81702,
+      "spotKey": "hobro-amerikavej",
+      "spotLabel": "Hobro – Amerikavej",
+      "areaQuery": "Amerikavej, Hobro, Danmark",
+      "startDate": "12/14/2026",
+      "endDate": "12/17/2026",
+      "dateLabel": "14.12.2026 – 17.12.2026",
+      "createDate": "12/16/2026 13:47:03",
+      "createDateLabel": "16.12.2026 kl. 13:47",
+      "cause": "Vejforhold/vejarbejder",
+      "routes": [
+        "HO1",
+        "58",
+        "118",
+        "158",
+        "234",
+        "265"
+      ],
+      "info": "På grund af vejarbejde på Amerikavej er gennemkørsel ikke muligt og der bliver derfor omkørsel for Rute HO1, Rute 957X, Rute 58, Rute 118, Rute 158, Rute 234, Rute 265 der ikke betjener følgende stoppesteder: Valmuevej, Ranunkelvej, HEG Dania, Solgavehjemmet, Hobro idrætscenter og Mariagerfjord Gymnasium. Vi beklager ulejligheden og henviser til stoppestederne: Kirketoften og Amerikavej.",
+      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_10819430-e337-11f1-9ae2-9b2ca3b17b8c&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
+      "staticMapUrl": null,
+      "extraLinks": []
+    },
+    {
+      "id": "f6583ca3-2d77-4cd5-8e80-5e37777937d2",
       "historyReference": "b0a0cf55-955b-4bfa-8f86-7f8a168217d6",
-      "title": "Omkørsel 34 Ferslev Byvej",
+      "title": "Omkørsel Linje 34 Ferslev Byvej",
       "kommune": "Aalborg Kommune",
       "byer": [
         "Ferslev"
@@ -22,8 +54,8 @@ window.NT_TRAFIKINFO_DATA = {
       "startDate": "11/16/2026",
       "endDate": "01/29/2027",
       "dateLabel": "16.11.2026 – 29.01.2027",
-      "createDate": "12/15/2026 11:22:49",
-      "createDateLabel": "15.12.2026 kl. 11:22",
+      "createDate": "12/16/2026 11:54:59",
+      "createDateLabel": "16.12.2026 kl. 11:54",
       "cause": "Vejforhold/vejarbejder",
       "routes": [
         "34"
@@ -33,8 +65,42 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "se kort"
+        }
+      ]
+    },
+    {
+      "id": "98ff3ad4-7371-4255-bfd8-e290074a33fa",
+      "historyReference": "5133a48f-bd8e-4eb2-a9b5-fb30c1aea92f",
+      "title": "Omkørsel Sulsted Holtevej",
+      "kommune": "Aalborg Kommune",
+      "byer": [
+        "Sulsted"
+      ],
+      "lat": 57.16714,
+      "lon": 9.94683,
+      "spotKey": "sulsted-holtevej",
+      "spotLabel": "Sulsted – Holtevej",
+      "areaQuery": "Holtevej, Sulsted, Danmark",
+      "startDate": "11/18/2026",
+      "endDate": "12/18/2026",
+      "dateLabel": "18.11.2026 – 18.12.2026",
+      "createDate": "12/16/2026 11:52:18",
+      "createDateLabel": "16.12.2026 kl. 11:52",
+      "cause": "Vejforhold/vejarbejder",
+      "routes": [
+        "72N",
+        "42",
+        "72"
+      ],
+      "info": "Linje 42-72-72N-45(telebus) Periode 18-11-26 kl. 08,30 til 18-12-26 kl. 08,30 Vi ligger ruten om så den næsten kører normal kørsel ,vi køre normal kørsel fra Tylstrup af Stokbrovej til Jonas Lies vej og af denne til Elkærvej og her efter igen af normal rute Stoppestederne Sulsted og Niels Anesensvej betjenes ikke men det gør alle andre stoppesteder på ruten i begge retninger. Vi beklager ulejligheden.",
+      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_4fd8e010-e32e-11f1-9ae2-9b2ca3b17b8c&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
+      "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_4fd8e010-e32e-11f1-9ae2-9b2ca3b17b8c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+      "extraLinks": [
+        {
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_4fd8e010-e32e-11f1-9ae2-9b2ca3b17b8c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "se kort"
         }
       ]
     },
@@ -173,41 +239,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_ee610960-f2e7-11f1-95ae-651ce1784009&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "Se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_ee610960-f2e7-11f1-95ae-651ce1784009&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
-        }
-      ]
-    },
-    {
-      "id": "04c07a43-d78a-4784-b909-39885edea97c",
-      "historyReference": "11ca5d5c-6072-407e-812c-4fcd69b60e52",
-      "title": "Omkørsel Scheelsminde Nestorvej. linje 16 - 25N",
-      "kommune": "Aalborg Kommune",
-      "byer": [
-        "Aalborg (Scheelsminde)"
-      ],
-      "lat": 57.01623,
-      "lon": 9.90705,
-      "spotKey": "aalborg-scheelsminde-nestorvej",
-      "spotLabel": "Aalborg (Scheelsminde) – Nestorvej",
-      "areaQuery": "Nestorvej, Aalborg, Danmark",
-      "startDate": "11/25/2026",
-      "endDate": "12/11/2026",
-      "dateLabel": "25.11.2026 – 11.12.2026",
-      "createDate": "12/11/2026 10:58:04",
-      "createDateLabel": "11.12.2026 kl. 10:58",
-      "cause": "Vejforhold/vejarbejder",
-      "routes": [
-        "16",
-        "25N"
-      ],
-      "info": "Periode 25-11-26 kl. 08,30 til 16-12-26 kl. 14,30 Nestorvej spærres og dette betyder vi skal køre til Venstre af Stjernevej til Junovej og ned af denne til Pallasvej og herefter af normal rute Følgende stoppesteder betjenes ikke i perioden Nestorvej og Pallasvej og vi henviser til stoppestedet Agertoften eller Hermesvej Vi beklager ulejligheden.",
-      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_a563a9a0-e335-11f1-9ae2-9b2ca3b17b8c&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
-      "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_a563a9a0-e335-11f1-9ae2-9b2ca3b17b8c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
-      "extraLinks": [
-        {
-          "label": "se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_a563a9a0-e335-11f1-9ae2-9b2ca3b17b8c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_ee610960-f2e7-11f1-95ae-651ce1784009&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "Se kort"
         }
       ]
     },
@@ -239,42 +272,10 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_50eefdd0-efcd-11f1-9d08-e1ced1b8b1c6&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "Se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_50eefdd0-efcd-11f1-9d08-e1ced1b8b1c6&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_50eefdd0-efcd-11f1-9d08-e1ced1b8b1c6&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "Se kort"
         }
       ]
-    },
-    {
-      "id": "d3e5aa52-a4cb-45ad-9da9-c08124e6092c",
-      "historyReference": "f228162f-40e5-44a2-9af7-0dcbfd1bd352",
-      "title": "Omkørsel Amerikavej",
-      "kommune": "Mariagerfjord Kommune",
-      "byer": [
-        "Hobro"
-      ],
-      "lat": 56.63315,
-      "lon": 9.81702,
-      "spotKey": "hobro-amerikavej",
-      "spotLabel": "Hobro – Amerikavej",
-      "areaQuery": "Amerikavej, Hobro, Danmark",
-      "startDate": "12/14/2026",
-      "endDate": "12/17/2026",
-      "dateLabel": "14.12.2026 – 17.12.2026",
-      "createDate": "12/09/2026 08:36:38",
-      "createDateLabel": "09.12.2026 kl. 08:36",
-      "cause": "Vejforhold/vejarbejder",
-      "routes": [
-        "HO1",
-        "58",
-        "118",
-        "158",
-        "234",
-        "265"
-      ],
-      "info": "På grund af vejarbejde på Amerikavej er gennemkørsel ikke muligt og der bliver derfor omkørsel for Rute HO1, Rute 957X, Rute 58, Rute 118, Rute 158, Rute 234, Rute 265 der ikke betjener følgende stoppesteder: Valmuevej, Ranunkelvej, HEG Dania, Solgavehjemmet, Hobro idrætscenter og Mariagerfjord Gymnasium. Vi beklager ulejligheden og henviser til stoppestederne: Kirketoften og Amerikavej.",
-      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_10819430-e337-11f1-9ae2-9b2ca3b17b8c&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
-      "staticMapUrl": null,
-      "extraLinks": []
     },
     {
       "id": "80451baa-eba3-4698-9b6e-d1b8c28b8993",
@@ -303,8 +304,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "se kort"
         }
       ]
     },
@@ -361,40 +362,6 @@ window.NT_TRAFIKINFO_DATA = {
       "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_798d1c10-dc3e-11f1-ab98-bd2d36733eff&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
       "staticMapUrl": null,
       "extraLinks": []
-    },
-    {
-      "id": "49553978-5ef3-4f33-8436-8c8ac3d6bb37",
-      "historyReference": "5133a48f-bd8e-4eb2-a9b5-fb30c1aea92f",
-      "title": "Omkørsel Sulsted Holtevej",
-      "kommune": "Aalborg Kommune",
-      "byer": [
-        "Sulsted"
-      ],
-      "lat": 57.16714,
-      "lon": 9.94683,
-      "spotKey": "sulsted-holtevej",
-      "spotLabel": "Sulsted – Holtevej",
-      "areaQuery": "Holtevej, Sulsted, Danmark",
-      "startDate": "11/18/2026",
-      "endDate": "12/18/2026",
-      "dateLabel": "18.11.2026 – 18.12.2026",
-      "createDate": "11/18/2026 14:06:22",
-      "createDateLabel": "18.11.2026 kl. 14:06",
-      "cause": "Vejforhold/vejarbejder",
-      "routes": [
-        "72N",
-        "42",
-        "72"
-      ],
-      "info": "Linje 42-72-72N-45(telebus) Periode 18-11-26 kl. 08,30 til 18-12-26 kl. 14,30 Vi ligger ruten om så den næsten kører normal kørsel ,vi køre normal kørsel fra Tylstrup af Stokbrovej til Jonas Lies vej og af denne til Elkærvej og her efter igen af normal rute Stoppestederne Sulsted og Niels Anesensvej betjenes ikke men det gør alle andre stoppesteder på ruten i begge retninger. Vi beklager ulejligheden.",
-      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_4fd8e010-e32e-11f1-9ae2-9b2ca3b17b8c&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
-      "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_4fd8e010-e32e-11f1-9ae2-9b2ca3b17b8c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
-      "extraLinks": [
-        {
-          "label": "se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_4fd8e010-e32e-11f1-9ae2-9b2ca3b17b8c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
-        }
-      ]
     },
     {
       "id": "95ed221b-e113-4a97-ae8a-b358d44caa51",
@@ -590,8 +557,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_8d50f5b0-9fbb-11f1-9274-93e0f689449b&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
       "extraLinks": [
         {
-          "label": "Høje Støvring",
-          "url": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_8d50f5b0-9fbb-11f1-9274-93e0f689449b&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1"
+          "url": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_8d50f5b0-9fbb-11f1-9274-93e0f689449b&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
+          "label": "Høje Støvring"
         }
       ]
     }
