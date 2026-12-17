@@ -1,43 +1,11 @@
-// Automatisk genereret af scripts/opdater_data.ps1 (16.12.2026 kl. 23:45 DK)
+// Automatisk genereret af scripts/opdater_data.ps1 (17.12.2026 kl. 12:13 DK)
 window.NT_TRAFIKINFO_DATA = {
-  "updatedAt": "2026-12-16T23:45:37",
-  "updatedAtLabel": "16.12.2026 kl. 23:45",
+  "updatedAt": "2026-12-17T12:13:22",
+  "updatedAtLabel": "17.12.2026 kl. 12:13",
   "sourceUrl": "https://www.ntrejse.dk/trafikinfo",
   "scheduleWindow": "06:00 - 17:00 dansk tid (hver time)",
-  "totalCount": 19,
+  "totalCount": 18,
   "items": [
-    {
-      "id": "a306f90a-a445-436e-8bcb-c08c1d3a3a32",
-      "historyReference": "f228162f-40e5-44a2-9af7-0dcbfd1bd352",
-      "title": "Omkørsel Amerikavej",
-      "kommune": "Mariagerfjord Kommune",
-      "byer": [
-        "Hobro"
-      ],
-      "lat": 56.63315,
-      "lon": 9.81702,
-      "spotKey": "hobro-amerikavej",
-      "spotLabel": "Hobro – Amerikavej",
-      "areaQuery": "Amerikavej, Hobro, Danmark",
-      "startDate": "2026-12-14",
-      "endDate": "2026-12-17",
-      "dateLabel": "14.12.2026 – 17.12.2026",
-      "createDate": "2026-12-16T13:47:03",
-      "createDateLabel": "16.12.2026 kl. 13:47",
-      "cause": "Vejforhold/vejarbejder",
-      "routes": [
-        "HO1",
-        "58",
-        "118",
-        "158",
-        "234",
-        "265"
-      ],
-      "info": "På grund af vejarbejde på Amerikavej er gennemkørsel ikke muligt og der bliver derfor omkørsel for Rute HO1, Rute 957X, Rute 58, Rute 118, Rute 158, Rute 234, Rute 265 der ikke betjener følgende stoppesteder: Valmuevej, Ranunkelvej, HEG Dania, Solgavehjemmet, Hobro idrætscenter og Mariagerfjord Gymnasium. Vi beklager ulejligheden og henviser til stoppestederne: Kirketoften og Amerikavej.",
-      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_10819430-e337-11f1-9ae2-9b2ca3b17b8c&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
-      "staticMapUrl": null,
-      "extraLinks": []
-    },
     {
       "id": "f6583ca3-2d77-4cd5-8e80-5e37777937d2",
       "historyReference": "b0a0cf55-955b-4bfa-8f86-7f8a168217d6",
