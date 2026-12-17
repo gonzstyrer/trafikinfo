@@ -1,11 +1,43 @@
-// Automatisk genereret af scripts/opdater_data.ps1 (17.12.2026 kl. 12:13 DK)
+// Automatisk genereret af scripts/opdater_data.ps1 (17.12.2026 kl. 18:19 DK)
 window.NT_TRAFIKINFO_DATA = {
-  "updatedAt": "2026-12-17T12:13:22",
-  "updatedAtLabel": "17.12.2026 kl. 12:13",
+  "updatedAt": "2026-12-17T18:19:12",
+  "updatedAtLabel": "17.12.2026 kl. 18:19",
   "sourceUrl": "https://www.ntrejse.dk/trafikinfo",
   "scheduleWindow": "06:00 - 17:00 dansk tid (hver time)",
   "totalCount": 18,
   "items": [
+    {
+      "id": "808afd0c-54ab-4f39-9672-36613a9b90ec",
+      "historyReference": "3799164e-de5e-4701-aeae-e8d97b60dd6b",
+      "title": "Omkørsel Høje Støvring",
+      "kommune": "Rebild Kommune",
+      "byer": [
+        "Støvring"
+      ],
+      "lat": 56.86977,
+      "lon": 9.8298,
+      "spotKey": "støvring-høje-støvring",
+      "spotLabel": "Støvring – Høje Støvring",
+      "areaQuery": "Høje Støvring, Støvring, Danmark",
+      "startDate": "2026-08-24",
+      "endDate": "2026-12-18",
+      "dateLabel": "24.08.2026 – 18.12.2026",
+      "createDate": "2026-12-17T13:15:37",
+      "createDateLabel": "17.12.2026 kl. 13:15",
+      "cause": "Vejforhold/vejarbejder",
+      "routes": [
+        "362"
+      ],
+      "info": "Rute 362 betjener ikke følgende stoppesteder: Høje Støvring. Der oprettes imdlertidig stop ud for nr. 3 på Høje Støvring. Vi beklager ulejligheden.",
+      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_8d50f5b0-9fbb-11f1-9274-93e0f689449b&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
+      "staticMapUrl": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_8d50f5b0-9fbb-11f1-9274-93e0f689449b&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
+      "extraLinks": [
+        {
+          "url": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_8d50f5b0-9fbb-11f1-9274-93e0f689449b&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
+          "label": "Høje Støvring"
+        }
+      ]
+    },
     {
       "id": "f6583ca3-2d77-4cd5-8e80-5e37777937d2",
       "historyReference": "b0a0cf55-955b-4bfa-8f86-7f8a168217d6",
@@ -497,38 +529,6 @@ window.NT_TRAFIKINFO_DATA = {
       "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_245664e0-7b5e-11f1-9274-93e0f689449b&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
       "staticMapUrl": null,
       "extraLinks": []
-    },
-    {
-      "id": "1c99da8a-f8a6-46d6-9a01-ce3fb31be4c1",
-      "historyReference": "3799164e-de5e-4701-aeae-e8d97b60dd6b",
-      "title": "Omkørsel Høje Støvring",
-      "kommune": "Rebild Kommune",
-      "byer": [
-        "Støvring"
-      ],
-      "lat": 56.86977,
-      "lon": 9.8298,
-      "spotKey": "støvring-høje-støvring",
-      "spotLabel": "Støvring – Høje Støvring",
-      "areaQuery": "Høje Støvring, Støvring, Danmark",
-      "startDate": "2026-08-24",
-      "endDate": "2027-01-31",
-      "dateLabel": "24.08.2026 – 31.01.2027",
-      "createDate": "2026-08-24T15:03:09",
-      "createDateLabel": "24.08.2026 kl. 15:03",
-      "cause": "Vejforhold/vejarbejder",
-      "routes": [
-        "362"
-      ],
-      "info": "Rute 362 betjener ikke følgende stoppesteder: Høje Støvring. Der oprettes imdlertidig stop ud for nr. 3 på Høje Støvring. Vi beklager ulejligheden.",
-      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_8d50f5b0-9fbb-11f1-9274-93e0f689449b&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
-      "staticMapUrl": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_8d50f5b0-9fbb-11f1-9274-93e0f689449b&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
-      "extraLinks": [
-        {
-          "url": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_8d50f5b0-9fbb-11f1-9274-93e0f689449b&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
-          "label": "Høje Støvring"
-        }
-      ]
     }
   ]
 };
