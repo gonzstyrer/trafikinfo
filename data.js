@@ -1,10 +1,10 @@
-// Automatisk genereret af scripts/opdater_data.ps1 (18.12.2026 kl. 11:45 DK)
+// Automatisk genereret af scripts/opdater_data.ps1 (18.12.2026 kl. 17:54 DK)
 window.NT_TRAFIKINFO_DATA = {
-  "updatedAt": "2026-12-18T11:45:22",
-  "updatedAtLabel": "18.12.2026 kl. 11:45",
+  "updatedAt": "2026-12-18T17:54:14",
+  "updatedAtLabel": "18.12.2026 kl. 17:54",
   "sourceUrl": "https://www.ntrejse.dk/trafikinfo",
   "scheduleWindow": "06:00 - 17:00 dansk tid (hver time)",
-  "totalCount": 15,
+  "totalCount": 13,
   "items": [
     {
       "id": "8f5a6a0f-4fc0-4341-a394-f6a88f37464f",
@@ -33,40 +33,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
-        }
-      ]
-    },
-    {
-      "id": "c7444ad9-cfea-4ebe-898b-d9c3db3913b2",
-      "historyReference": "caa07942-9073-4d99-b613-783fcc7e679d",
-      "title": "Omkørsel linje 3 Ferslev Byvej",
-      "kommune": "Aalborg Kommune",
-      "byer": [
-        "Ferslev"
-      ],
-      "lat": 56.95382,
-      "lon": 9.89271,
-      "spotKey": "ferslev-ferslev-byvej",
-      "spotLabel": "Ferslev – Ferslev Byvej",
-      "areaQuery": "Ferslev Byvej, Ferslev, Danmark",
-      "startDate": "2026-12-11",
-      "endDate": "2026-12-18",
-      "dateLabel": "11.12.2026 – 18.12.2026",
-      "createDate": "2026-12-18T08:15:00",
-      "createDateLabel": "18.12.2026 kl. 08:15",
-      "cause": "Vejforhold/vejarbejder",
-      "routes": [
-        "3"
-      ],
-      "info": "Pga. af kloakarbejde på Ferslev Byvej i perioden 11/12-26 kl. 05:00 til 29/1-27 kl. 14:30 er der omkørsel for linje 3. Se kort på NTs hjemmeside. Følgende stoppesteder betjenes ikke: Nordøstvej, Poulstrupvej , Ferslev Skole, Volsted Vi henviser til følgende stoppesteder: Midlertidigt stoppested på Ferslev byvej ved fjernvarmeværket. Vi beklager ulejligheden.",
-      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_ee610960-f2e7-11f1-95ae-651ce1784009&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
-      "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_ee610960-f2e7-11f1-95ae-651ce1784009&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
-      "extraLinks": [
-        {
-          "label": "Se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_ee610960-f2e7-11f1-95ae-651ce1784009&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "se kort"
         }
       ]
     },
@@ -97,40 +65,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
-        }
-      ]
-    },
-    {
-      "id": "808afd0c-54ab-4f39-9672-36613a9b90ec",
-      "historyReference": "3799164e-de5e-4701-aeae-e8d97b60dd6b",
-      "title": "Omkørsel Høje Støvring",
-      "kommune": "Rebild Kommune",
-      "byer": [
-        "Støvring"
-      ],
-      "lat": 56.86977,
-      "lon": 9.8298,
-      "spotKey": "støvring-høje-støvring",
-      "spotLabel": "Støvring – Høje Støvring",
-      "areaQuery": "Høje Støvring, Støvring, Danmark",
-      "startDate": "2026-08-24",
-      "endDate": "2026-12-18",
-      "dateLabel": "24.08.2026 – 18.12.2026",
-      "createDate": "2026-12-17T13:15:37",
-      "createDateLabel": "17.12.2026 kl. 13:15",
-      "cause": "Vejforhold/vejarbejder",
-      "routes": [
-        "362"
-      ],
-      "info": "Rute 362 betjener ikke følgende stoppesteder: Høje Støvring. Der oprettes imdlertidig stop ud for nr. 3 på Høje Støvring. Vi beklager ulejligheden.",
-      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_8d50f5b0-9fbb-11f1-9274-93e0f689449b&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
-      "staticMapUrl": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_8d50f5b0-9fbb-11f1-9274-93e0f689449b&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
-      "extraLinks": [
-        {
-          "label": "Høje Støvring",
-          "url": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_8d50f5b0-9fbb-11f1-9274-93e0f689449b&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "se kort"
         }
       ]
     },
@@ -216,8 +152,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_50eefdd0-efcd-11f1-9d08-e1ced1b8b1c6&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "Se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_50eefdd0-efcd-11f1-9d08-e1ced1b8b1c6&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_50eefdd0-efcd-11f1-9d08-e1ced1b8b1c6&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "Se kort"
         }
       ]
     },
