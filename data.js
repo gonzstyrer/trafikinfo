@@ -1,10 +1,10 @@
-// Automatisk genereret af scripts/opdater_data.ps1 (18.12.2026 kl. 17:54 DK)
+// Automatisk genereret af scripts/opdater_data.ps1 (19.12.2026 kl. 11:15 DK)
 window.NT_TRAFIKINFO_DATA = {
-  "updatedAt": "2026-12-18T17:54:14",
-  "updatedAtLabel": "18.12.2026 kl. 17:54",
+  "updatedAt": "2026-12-19T11:15:49",
+  "updatedAtLabel": "19.12.2026 kl. 11:15",
   "sourceUrl": "https://www.ntrejse.dk/trafikinfo",
   "scheduleWindow": "06:00 - 17:00 dansk tid (hver time)",
-  "totalCount": 13,
+  "totalCount": 8,
   "items": [
     {
       "id": "8f5a6a0f-4fc0-4341-a394-f6a88f37464f",
@@ -125,120 +125,6 @@ window.NT_TRAFIKINFO_DATA = {
       "extraLinks": []
     },
     {
-      "id": "d5067c01-fc24-4d0c-802d-19e8b9eb60f5",
-      "historyReference": "e49bf78b-64a3-4712-bdb5-3a89f77bf94b",
-      "title": "Omkørsel Aggersundvej, Løgstør",
-      "kommune": "Vesthimmerlands Kommune",
-      "byer": [
-        "Løgstør"
-      ],
-      "lat": 56.97105,
-      "lon": 9.28091,
-      "spotKey": "løgstør-aggersundvej",
-      "spotLabel": "Løgstør – Aggersundvej",
-      "areaQuery": "Aggersundvej, Løgstør, Danmark",
-      "startDate": "2026-12-07",
-      "endDate": "2026-12-18",
-      "dateLabel": "07.12.2026 – 18.12.2026",
-      "createDate": "2026-12-10T11:44:36",
-      "createDateLabel": "10.12.2026 kl. 11:44",
-      "cause": "Vejforhold/vejarbejder",
-      "routes": [
-        "57",
-        "541"
-      ],
-      "info": "Rute 57, Rute 541 betjener ikke følgende stoppesteder: Tolstrupvej Benyt i stedet: Løgstør Øst Vi beklager ulejligheden.",
-      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_50eefdd0-efcd-11f1-9d08-e1ced1b8b1c6&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
-      "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_50eefdd0-efcd-11f1-9d08-e1ced1b8b1c6&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
-      "extraLinks": [
-        {
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_50eefdd0-efcd-11f1-9d08-e1ced1b8b1c6&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
-          "label": "Se kort"
-        }
-      ]
-    },
-    {
-      "id": "58066df8-72d6-4331-b871-e2c1276e0967",
-      "historyReference": "7da9deef-4d7d-427a-a540-1ebf016d9918",
-      "title": "Omkørsel i Hjallerup",
-      "kommune": "Brønderslev Kommune",
-      "byer": [
-        "Hjallerup"
-      ],
-      "lat": 57.17188,
-      "lon": 10.12197,
-      "spotKey": "hjallerup-vestergade",
-      "spotLabel": "Hjallerup – Vestergade",
-      "areaQuery": "Vestergade, Hjallerup, Danmark",
-      "startDate": "2026-08-07",
-      "endDate": "2026-12-18",
-      "dateLabel": "07.08.2026 – 18.12.2026",
-      "createDate": "2026-11-27T12:47:16",
-      "createDateLabel": "27.11.2026 kl. 12:47",
-      "cause": "Vejforhold/vejarbejder",
-      "routes": [
-        "683"
-      ],
-      "info": "På grund af vejarbejde bliver Vestergade spærret. Stoppestederne: Grønnegade og Omorikavej betjenes ikke i perioden. Vi beklager ulejligheden.",
-      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_3069a440-d5d7-11f0-b51a-cffa480ad8d7&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
-      "staticMapUrl": null,
-      "extraLinks": []
-    },
-    {
-      "id": "505a850e-35e7-4071-93fd-3e765445188b",
-      "historyReference": "c442ec38-6ec1-49bb-b2aa-ab9b377e575f",
-      "title": "Omkørsel i Frederikshavn",
-      "kommune": "Frederikshavn Kommune",
-      "byer": [
-        "Frederikshavn"
-      ],
-      "lat": 57.42186,
-      "lon": 10.50892,
-      "spotKey": "frederikshavn-l-p-houmøllersvej",
-      "spotLabel": "Frederikshavn – L. P. Houmøllersvej",
-      "areaQuery": "L. P. Houmøllersvej, Frederikshavn, Danmark",
-      "startDate": "2026-11-23",
-      "endDate": "2026-12-18",
-      "dateLabel": "23.11.2026 – 18.12.2026",
-      "createDate": "2026-11-20T11:43:23",
-      "createDateLabel": "20.11.2026 kl. 11:43",
-      "cause": "Vejforhold/vejarbejder",
-      "routes": [
-        "FR3"
-      ],
-      "info": "På grund af vejarbejde bliver L. P. Houmøllersvej spærret. Stoppestederne LP Houmøllersvej Syd, Provst Drejslers Vej, og Mølleparken betjenes ikke i perioden. Vi beklager ulejligheden.",
-      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_798d1c10-dc3e-11f1-ab98-bd2d36733eff&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
-      "staticMapUrl": null,
-      "extraLinks": []
-    },
-    {
-      "id": "95ed221b-e113-4a97-ae8a-b358d44caa51",
-      "historyReference": "941edc85-287a-4a2f-ae22-cd2ff94bdf02",
-      "title": "Omkørsel",
-      "kommune": "Frederikshavn Kommune",
-      "byer": [
-        "Frederikshavn"
-      ],
-      "lat": 57.42186,
-      "lon": 10.50892,
-      "spotKey": "frederikshavn-l-p-houmøllersvej",
-      "spotLabel": "Frederikshavn – L.P Houmøllersvej",
-      "areaQuery": "L.P Houmøllersvej, Frederikshavn, Danmark",
-      "startDate": "2026-08-24",
-      "endDate": "2026-12-18",
-      "dateLabel": "24.08.2026 – 18.12.2026",
-      "createDate": "2026-11-17T08:28:57",
-      "createDateLabel": "17.11.2026 kl. 08:28",
-      "cause": "Vejforhold/vejarbejder",
-      "routes": [
-        "77"
-      ],
-      "info": "På grund af vejarbejde på L.P Houmøllersvej betjener rute 77 ikke følgende stoppesteder: Bangsbovej, Mølleparken, L.P Houmøllersvej og Chr. Kongsbaks Vej. Vi beklager ulejligheden og henviser til stoppestedet EUC Nord Hånbækvej.",
-      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_a64c9b50-9c6e-11f1-9274-93e0f689449b&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
-      "staticMapUrl": null,
-      "extraLinks": []
-    },
-    {
       "id": "592d716e-33fa-4dce-99bd-de23744dbb90",
       "historyReference": "af94fff0-4b19-4b0d-8239-4872d43262e3",
       "title": "Omkørsel Gislumvej",
@@ -347,34 +233,6 @@ window.NT_TRAFIKINFO_DATA = {
       ],
       "info": "På grund af vejarbejde er stoppestedet Mosevej i Hundborg midlertidigt nedlagt. Vi beklager ulejligheden",
       "mapUrl": null,
-      "staticMapUrl": null,
-      "extraLinks": []
-    },
-    {
-      "id": "c96dba97-9f32-49e9-a3ba-a6ccca52fff8",
-      "historyReference": "4099089f-f7ae-4f72-9668-9eb2cab2b5a8",
-      "title": "Omkørsel Møllehus Alle",
-      "kommune": "Frederikshavn Kommune",
-      "byer": [
-        "Frederikshavn"
-      ],
-      "lat": 57.42117,
-      "lon": 10.51061,
-      "spotKey": "frederikshavn-møllehus-alle",
-      "spotLabel": "Frederikshavn – Møllehus Alle",
-      "areaQuery": "Møllehus Alle, Frederikshavn, Danmark",
-      "startDate": "2026-08-03",
-      "endDate": "2026-12-18",
-      "dateLabel": "03.08.2026 – 18.12.2026",
-      "createDate": "2026-09-28T14:52:37",
-      "createDateLabel": "28.09.2026 kl. 14:52",
-      "cause": "Vejforhold/vejarbejder",
-      "routes": [
-        "FR13",
-        "77"
-      ],
-      "info": "Rute FR13, Rute 77 betjener ikke følgende stoppesteder: Bangsbostrand skole. Vi henviser til Bangsbostrand kirke. Vi beklager ulejligheden.",
-      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_245664e0-7b5e-11f1-9274-93e0f689449b&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
       "staticMapUrl": null,
       "extraLinks": []
     }
