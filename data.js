@@ -1,10 +1,10 @@
-// Automatisk genereret af scripts/opdater_data.ps1 (20.12.2026 kl. 11:21 DK)
+// Automatisk genereret af scripts/opdater_data.ps1 (20.12.2026 kl. 16:47 DK)
 window.NT_TRAFIKINFO_DATA = {
-  "updatedAt": "2026-12-20T11:21:49",
-  "updatedAtLabel": "20.12.2026 kl. 11:21",
+  "updatedAt": "2026-12-20T16:47:51",
+  "updatedAtLabel": "20.12.2026 kl. 16:47",
   "sourceUrl": "https://www.ntrejse.dk/trafikinfo",
   "scheduleWindow": "06:00 - 17:00 dansk tid (hver time)",
-  "totalCount": 6,
+  "totalCount": 5,
   "items": [
     {
       "id": "8f5a6a0f-4fc0-4341-a394-f6a88f37464f",
@@ -33,8 +33,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "se kort"
         }
       ]
     },
@@ -65,8 +65,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "se kort"
         }
       ]
     },
@@ -121,34 +121,6 @@ window.NT_TRAFIKINFO_DATA = {
       ],
       "info": "På grund af kloakarbejde bliver Assenbækvej og Blæshøjvej spærret. Stoppestederne: Vester Hjermitslev og Stridevej betjenes ikke i perioden. I retning mod Saltum, vil der blive kørt ad Hedevejen, Ingstrupvej, Alstrupvej og Løthvej. Der vil være midlertidigt stoppested på Ingstrupvej, og vi henviser til stoppestedet Løthvej. I retning mod Brønderslev køres der ad Løthvej, Alstrupvej hvor der vendes ved Gerdsvej, og fortsættes ad Grønborgvej, og Stavadvej. Der bliver opsat et midlertidigt stoppested på Alstrupvej ud for nr. 44 Vi beklager ulejligheden.",
       "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_18cee040-b725-11f1-b1ee-e1031c648d01&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
-      "staticMapUrl": null,
-      "extraLinks": []
-    },
-    {
-      "id": "b1d3c920-de55-4636-acf5-d8638f3499cd",
-      "historyReference": "c3811107-f339-4e8a-88c1-04000c604a85",
-      "title": "Stoppested midlertidig nedlagt Aars",
-      "kommune": "Vesthimmerlands Kommune",
-      "byer": [
-        "Aars"
-      ],
-      "lat": 56.80283,
-      "lon": 9.51742,
-      "spotKey": "aars-tokesvej",
-      "spotLabel": "Aars – Tokesvej",
-      "areaQuery": "Tokesvej, Aars, Danmark",
-      "startDate": "2026-12-20",
-      "endDate": "2026-12-20",
-      "dateLabel": "20.12.2026",
-      "createDate": "2026-11-10T14:53:57",
-      "createDateLabel": "10.11.2026 kl. 14:53",
-      "cause": "Andet",
-      "routes": [
-        "52",
-        "57"
-      ],
-      "info": "Rute 52, Rute 57 betjener ikke følgende stoppesteder: Tokesvej (Himmerlandsgade / Aars). Vi beklager ulejligheden",
-      "mapUrl": null,
       "staticMapUrl": null,
       "extraLinks": []
     },
