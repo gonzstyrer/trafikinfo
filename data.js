@@ -1,10 +1,10 @@
-// Automatisk genereret af scripts/opdater_data.ps1 (19.12.2026 kl. 20:16 DK)
+// Automatisk genereret af scripts/opdater_data.ps1 (20.12.2026 kl. 11:21 DK)
 window.NT_TRAFIKINFO_DATA = {
-  "updatedAt": "2026-12-19T20:16:12",
-  "updatedAtLabel": "19.12.2026 kl. 20:16",
+  "updatedAt": "2026-12-20T11:21:49",
+  "updatedAtLabel": "20.12.2026 kl. 11:21",
   "sourceUrl": "https://www.ntrejse.dk/trafikinfo",
   "scheduleWindow": "06:00 - 17:00 dansk tid (hver time)",
-  "totalCount": 8,
+  "totalCount": 6,
   "items": [
     {
       "id": "8f5a6a0f-4fc0-4341-a394-f6a88f37464f",
@@ -125,34 +125,6 @@ window.NT_TRAFIKINFO_DATA = {
       "extraLinks": []
     },
     {
-      "id": "592d716e-33fa-4dce-99bd-de23744dbb90",
-      "historyReference": "af94fff0-4b19-4b0d-8239-4872d43262e3",
-      "title": "Omkørsel Gislumvej",
-      "kommune": "Vesthimmerlands Kommune",
-      "byer": [
-        "Aars"
-      ],
-      "lat": 56.79004,
-      "lon": 9.51384,
-      "spotKey": "aars-gislumvej",
-      "spotLabel": "Aars – Gislumvej",
-      "areaQuery": "Gislumvej, Aars, Danmark",
-      "startDate": "2026-10-21",
-      "endDate": "2026-12-19",
-      "dateLabel": "21.10.2026 – 19.12.2026",
-      "createDate": "2026-11-11T09:50:58",
-      "createDateLabel": "11.11.2026 kl. 09:50",
-      "cause": "Vejforhold/vejarbejder",
-      "routes": [
-        "52",
-        "112"
-      ],
-      "info": "Rute 52 og rute 112 betjener ikke Gislumvej, fra Herredsvej til Aars Ringvej. Vi beklager ulejligheden.",
-      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_d1460770-cbb6-11f1-95e0-ff14cb2b0fca&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
-      "staticMapUrl": null,
-      "extraLinks": []
-    },
-    {
       "id": "b1d3c920-de55-4636-acf5-d8638f3499cd",
       "historyReference": "c3811107-f339-4e8a-88c1-04000c604a85",
       "title": "Stoppested midlertidig nedlagt Aars",
@@ -177,34 +149,6 @@ window.NT_TRAFIKINFO_DATA = {
       ],
       "info": "Rute 52, Rute 57 betjener ikke følgende stoppesteder: Tokesvej (Himmerlandsgade / Aars). Vi beklager ulejligheden",
       "mapUrl": null,
-      "staticMapUrl": null,
-      "extraLinks": []
-    },
-    {
-      "id": "958033e4-3c17-4289-8c88-ed7bb472812e",
-      "historyReference": "d5522603-b83c-4788-a204-15dadd538f26",
-      "title": "Omkørsel Ravnkilde",
-      "kommune": "Rebild Kommune",
-      "byer": [
-        "Ravnkilde"
-      ],
-      "lat": 56.76706,
-      "lon": 9.76084,
-      "spotKey": "ravnkilde-tradsvejen",
-      "spotLabel": "Ravnkilde – Tradsvejen",
-      "areaQuery": "Tradsvejen, Ravnkilde, Danmark",
-      "startDate": "2026-10-27",
-      "endDate": "2026-12-19",
-      "dateLabel": "27.10.2026 – 19.12.2026",
-      "createDate": "2026-10-23T08:53:26",
-      "createDateLabel": "23.10.2026 kl. 08:53",
-      "cause": "Vejforhold/vejarbejder",
-      "routes": [
-        "370",
-        "373"
-      ],
-      "info": "Rute 370, Rute 373 betjener ikke følgende stoppesteder: Tradsvejen. Vi beklager ulejligheden og henviser til Ravnkilde.",
-      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_dc7e24e0-ceab-11f1-adda-bda3d3988f50&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
       "staticMapUrl": null,
       "extraLinks": []
     },
