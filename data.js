@@ -1,10 +1,10 @@
-// Automatisk genereret af scripts/opdater_data.ps1 (20.12.2026 kl. 21:15 DK)
+// Automatisk genereret af scripts/opdater_data.ps1 (21.12.2026 kl. 13:14 DK)
 window.NT_TRAFIKINFO_DATA = {
-  "updatedAt": "2026-12-20T21:15:42",
-  "updatedAtLabel": "20.12.2026 kl. 21:15",
+  "updatedAt": "2026-12-21T13:14:51",
+  "updatedAtLabel": "21.12.2026 kl. 13:14",
   "sourceUrl": "https://www.ntrejse.dk/trafikinfo",
   "scheduleWindow": "06:00 - 17:00 dansk tid (hver time)",
-  "totalCount": 5,
+  "totalCount": 7,
   "items": [
     {
       "id": "8f5a6a0f-4fc0-4341-a394-f6a88f37464f",
@@ -33,8 +33,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "se kort"
         }
       ]
     },
@@ -65,8 +65,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "se kort"
         }
       ]
     },
@@ -123,6 +123,73 @@ window.NT_TRAFIKINFO_DATA = {
       "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_18cee040-b725-11f1-b1ee-e1031c648d01&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
       "staticMapUrl": null,
       "extraLinks": []
+    },
+    {
+      "id": "e26a8c30-ec9a-4bf3-a26e-3edb63cb2b02",
+      "historyReference": "70779b94-30f0-4c97-aa71-674c8d9464e2",
+      "title": "Omkørsel i Gislum",
+      "kommune": "Aalborg Kommune",
+      "byer": [
+        "Aalborg",
+        "Aars"
+      ],
+      "lat": 57.0488,
+      "lon": 9.9217,
+      "spotKey": "aalborg-herredsvej",
+      "spotLabel": "Aalborg – Herredsvej",
+      "areaQuery": "Herredsvej, Aalborg, Danmark",
+      "startDate": "2027-01-04",
+      "endDate": "2027-07-16",
+      "dateLabel": "04.01.2027 – 16.07.2027",
+      "createDate": "2026-12-08T08:01:46",
+      "createDateLabel": "08.12.2026 kl. 08:01",
+      "cause": "Vejforhold/vejarbejder",
+      "routes": [
+        "52"
+      ],
+      "info": "Rute 52 betjener ikke Stoppestederne syd for Herredsvej i Gislum. Der køres via Herredsvej og Risgårdsvej i begge retninger. Vi beklager ulejligheden.",
+      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
+      "staticMapUrl": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
+      "extraLinks": [
+        {
+          "url": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
+          "label": "Gislum"
+        }
+      ]
+    },
+    {
+      "id": "af5acdd6-72a5-4df3-809b-5d39f3fd0263",
+      "historyReference": "c66ee167-e78f-4bd9-a0d4-1c62650bd115",
+      "title": "Omkørsel i Gislum",
+      "kommune": "Frederikshavn Kommune",
+      "byer": [
+        "Strandby",
+        "Aars"
+      ],
+      "lat": 57.4914,
+      "lon": 10.4969,
+      "spotKey": "strandby-herredsvej",
+      "spotLabel": "Strandby – Herredsvej",
+      "areaQuery": "Herredsvej, Strandby, Danmark",
+      "startDate": "2027-01-04",
+      "endDate": "2027-07-16",
+      "dateLabel": "04.01.2027 – 16.07.2027",
+      "createDate": "2026-12-08T08:00:30",
+      "createDateLabel": "08.12.2026 kl. 08:00",
+      "cause": "Vejforhold/vejarbejder",
+      "routes": [
+        "112",
+        "523"
+      ],
+      "info": "Rute 112, Rute 523 betjener ikke stoppestederne syd for Herredsvej i Gislum. Der køres ad Herredsvej og Risgårdsvej i begge retninger. Vi beklager ulejligheden.",
+      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
+      "staticMapUrl": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
+      "extraLinks": [
+        {
+          "url": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
+          "label": "Gislum"
+        }
+      ]
     },
     {
       "id": "7fccf23c-5dc1-4aa6-9e44-d1efceb78d45",
