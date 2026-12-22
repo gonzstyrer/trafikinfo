@@ -1,11 +1,38 @@
-// Automatisk genereret af scripts/opdater_data.ps1 (22.12.2026 kl. 14:01 DK)
+// Automatisk genereret af scripts/opdater_data.ps1 (22.12.2026 kl. 14:31 DK)
 window.NT_TRAFIKINFO_DATA = {
-  "updatedAt": "2026-12-22T14:01:25",
-  "updatedAtLabel": "22.12.2026 kl. 14:01",
+  "updatedAt": "2026-12-22T14:31:27",
+  "updatedAtLabel": "22.12.2026 kl. 14:31",
   "sourceUrl": "https://www.ntrejse.dk/trafikinfo",
   "scheduleWindow": "06:00 - 17:00 dansk tid (hver time)",
-  "totalCount": 7,
+  "totalCount": 8,
   "items": [
+    {
+      "id": "dcef2ab1-c81a-4991-be4b-4c4952bde995",
+      "historyReference": "5d0aa33d-3e9d-4ffc-8ca1-7bcf9c3c5177",
+      "title": "Omkørsel Pandrup",
+      "kommune": "Jammerbugt Kommune",
+      "byer": [
+        "Pandrup"
+      ],
+      "lat": 57.2219,
+      "lon": 9.6761,
+      "spotKey": "pandrup",
+      "spotLabel": "Pandrup",
+      "areaQuery": "Pandrup, Danmark",
+      "startDate": "2027-01-06",
+      "endDate": "2027-07-30",
+      "dateLabel": "06.01.2027 – 30.07.2027",
+      "createDate": "2026-12-22T14:15:48",
+      "createDateLabel": "22.12.2026 kl. 14:15",
+      "cause": "Vejforhold/vejarbejder",
+      "routes": [
+        "200"
+      ],
+      "info": "På grund af vejarbejde betjener rute 200 ikke følgende stoppesteder: Pandrup Skole og Kvorup Vi beklager ulejligheden og henviser til Pandrup Torv.",
+      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_c79f6640-fe05-11f1-a4bb-2bff11f7c453&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
+      "staticMapUrl": null,
+      "extraLinks": []
+    },
     {
       "id": "8f5a6a0f-4fc0-4341-a394-f6a88f37464f",
       "historyReference": "a7169332-6c25-4c5a-b4fd-e1ef513b0a84",
