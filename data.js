@@ -1,7 +1,7 @@
-// Automatisk genereret af scripts/opdater_data.ps1 (22.12.2026 kl. 10:05 DK)
+// Automatisk genereret af scripts/opdater_data.ps1 (22.12.2026 kl. 10:31 DK)
 window.NT_TRAFIKINFO_DATA = {
-  "updatedAt": "2026-12-22T10:05:29",
-  "updatedAtLabel": "22.12.2026 kl. 10:05",
+  "updatedAt": "2026-12-22T10:31:30",
+  "updatedAtLabel": "22.12.2026 kl. 10:31",
   "sourceUrl": "https://www.ntrejse.dk/trafikinfo",
   "scheduleWindow": "06:00 - 17:00 dansk tid (hver time)",
   "totalCount": 7,
