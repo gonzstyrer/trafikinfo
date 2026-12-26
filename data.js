@@ -1,10 +1,10 @@
-// Automatisk genereret af scripts/opdater_data.ps1 (25.12.2026 kl. 19:56 DK)
+// Automatisk genereret af scripts/opdater_data.ps1 (26.12.2026 kl. 12:14 DK)
 window.NT_TRAFIKINFO_DATA = {
-  "updatedAt": "2026-12-25T19:56:44",
-  "updatedAtLabel": "25.12.2026 kl. 19:56",
+  "updatedAt": "2026-12-26T12:14:04",
+  "updatedAtLabel": "26.12.2026 kl. 12:14",
   "sourceUrl": "https://www.ntrejse.dk/trafikinfo",
   "scheduleWindow": "06:00 - 17:00 dansk tid (hver time)",
-  "totalCount": 8,
+  "totalCount": 9,
   "items": [
     {
       "id": "dcef2ab1-c81a-4991-be4b-4c4952bde995",
@@ -34,6 +34,41 @@ window.NT_TRAFIKINFO_DATA = {
       "extraLinks": []
     },
     {
+      "id": "97cefb3f-cd10-4857-9789-feaea816843f",
+      "historyReference": "72ae7640-4a02-4fde-82b2-8def7a632ec5",
+      "title": "Klarupvej spærres i retning mod Storvorde linje 14-25N-55-56",
+      "kommune": "Aalborg Kommune",
+      "byer": [
+        "Storvorde"
+      ],
+      "lat": 57.00349,
+      "lon": 10.0997,
+      "spotKey": "storvorde-klarupvej",
+      "spotLabel": "Storvorde – Klarupvej",
+      "areaQuery": "Klarupvej, Storvorde, Danmark",
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-08",
+      "dateLabel": "04.01.2027 – 08.01.2027",
+      "createDate": "2026-12-22T08:55:39",
+      "createDateLabel": "22.12.2026 kl. 08:55",
+      "cause": "Vejforhold/vejarbejder",
+      "routes": [
+        "14",
+        "56",
+        "25N",
+        "55"
+      ],
+      "info": "Periode. 4-1-27 kl. 08,30 til 8-1-27 kl. 14,30 Klarup vej spærres i retning mod Storvorde og dette betyder vi kører af Jørgensmindevej til Egensevej og af denne til Svinetruget og herefter af normalrute mod Storvorde ………..dette er kun i retning mod Storvorde retning mod Aalborg er normal drift! Stoppestederne Kalenderparken og Septembervej samt Labyrinten betjenes ikke i perioden. Og der henvises til Postvej og vinkezone ved rundkørslen Svinetruget. Vi beklager ulejligheden.",
+      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_16682d60-fdda-11f1-a4bb-2bff11f7c453&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
+      "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_16682d60-fdda-11f1-a4bb-2bff11f7c453&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+      "extraLinks": [
+        {
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_16682d60-fdda-11f1-a4bb-2bff11f7c453&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "se NT hjemmeside"
+        }
+      ]
+    },
+    {
       "id": "8f5a6a0f-4fc0-4341-a394-f6a88f37464f",
       "historyReference": "a7169332-6c25-4c5a-b4fd-e1ef513b0a84",
       "title": "Omkørsel Vårst linje 36",
@@ -60,8 +95,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "se kort"
         }
       ]
     },
@@ -92,8 +127,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "se kort"
         }
       ]
     },
@@ -179,8 +214,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
       "extraLinks": [
         {
-          "label": "Gislum",
-          "url": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1"
+          "url": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
+          "label": "Gislum"
         }
       ]
     },
@@ -213,8 +248,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
       "extraLinks": [
         {
-          "label": "Gislum",
-          "url": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1"
+          "url": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
+          "label": "Gislum"
         }
       ]
     },

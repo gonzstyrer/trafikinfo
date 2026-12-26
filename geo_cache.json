@@ -49,6 +49,12 @@
     "lat": 57.16714,
     "by": "Sulsted"
   },
+  "photon:klarupvej, storvorde, danmark": {
+    "lon": 10.0997,
+    "by": "Storvorde",
+    "lat": 57.00349,
+    "vej": "Storvorde"
+  },
   "photon:l.p. houmøllersvej, frederikshavn, danmark": {
     "lon": 10.50892,
     "vej": "L.P. Houmøllers Vej",
