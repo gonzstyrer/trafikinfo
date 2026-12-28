@@ -1,10 +1,10 @@
-// Automatisk genereret af scripts/opdater_data.ps1 (27.12.2026 kl. 18:29 DK)
+// Automatisk genereret af scripts/opdater_data.ps1 (28.12.2026 kl. 06:01 DK)
 window.NT_TRAFIKINFO_DATA = {
-  "updatedAt": "2026-12-27T18:29:33",
-  "updatedAtLabel": "27.12.2026 kl. 18:29",
+  "updatedAt": "2026-12-28T06:01:25",
+  "updatedAtLabel": "28.12.2026 kl. 06:01",
   "sourceUrl": "https://www.ntrejse.dk/trafikinfo",
   "scheduleWindow": "06:00 - 17:00 dansk tid (hver time)",
-  "totalCount": 9,
+  "totalCount": 10,
   "items": [
     {
       "id": "dcef2ab1-c81a-4991-be4b-4c4952bde995",
@@ -97,6 +97,38 @@ window.NT_TRAFIKINFO_DATA = {
         {
           "label": "se kort",
           "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+        }
+      ]
+    },
+    {
+      "id": "f018d45b-cc95-4ee6-9a95-d6981058fa3a",
+      "historyReference": "8cf4e633-43f6-4f0f-b26f-fc5afb885f17",
+      "title": "Omkørsel linje 3 Ferslev Byvej #2",
+      "kommune": "Aalborg Kommune",
+      "byer": [
+        "Ferslev"
+      ],
+      "lat": 56.95382,
+      "lon": 9.89271,
+      "spotKey": "ferslev-ferslev-byvej",
+      "spotLabel": "Ferslev – Ferslev Byvej",
+      "areaQuery": "Ferslev Byvej, Ferslev, Danmark",
+      "startDate": "2027-01-04",
+      "endDate": "2027-01-29",
+      "dateLabel": "04.01.2027 – 29.01.2027",
+      "createDate": "2026-12-18T08:14:18",
+      "createDateLabel": "18.12.2026 kl. 08:14",
+      "cause": "Vejforhold/vejarbejder",
+      "routes": [
+        "3"
+      ],
+      "info": "Pga. af vejarbejde på Ferslev Byvej i perioden 4/1-27 kl. 05:00 til 29/1-27 kl. 14:30 er der omkørsel for linje 3. Se kort på NTs hjemmeside. Følgende stoppesteder betjenes ikke: Nordøstvej, Poulstrupvej , Ferslev Skole, Volsted Vi henviser til følgende stoppesteder: Midlertidigt stoppested på Ferslev byvej ved fjernvarmeværket. Vi beklager ulejligheden.",
+      "mapUrl": "https://nt.vidi.gc2.io/app/nt/?config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&state=state_snapshot_ee610960-f2e7-11f1-95ae-651ce1784009&tmpl=embed.tmpl&sea=none&his=none&leg=true&lay=none&bac=true&ful=true&abo=none&loc=none&res=none&mea=none&cle=none&box=none&sig=none&bur=&scr=inline&bra=none&tog=none&notracking=false&dps=1",
+      "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_ee610960-f2e7-11f1-95ae-651ce1784009&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+      "extraLinks": [
+        {
+          "label": "Se kort",
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_ee610960-f2e7-11f1-95ae-651ce1784009&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
         }
       ]
     },
