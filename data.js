@@ -1,7 +1,7 @@
-// Automatisk genereret af scripts/opdater_data.ps1 (29.12.2026 kl. 09:31 DK)
+// Automatisk genereret af scripts/opdater_data.ps1 (29.12.2026 kl. 10:01 DK)
 window.NT_TRAFIKINFO_DATA = {
-  "updatedAt": "2026-12-29T09:31:31",
-  "updatedAtLabel": "29.12.2026 kl. 09:31",
+  "updatedAt": "2026-12-29T10:01:27",
+  "updatedAtLabel": "29.12.2026 kl. 10:01",
   "sourceUrl": "https://www.ntrejse.dk/trafikinfo",
   "scheduleWindow": "06:00 - 17:00 dansk tid (hver time)",
   "totalCount": 10,
@@ -63,8 +63,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_16682d60-fdda-11f1-a4bb-2bff11f7c453&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "se NT hjemmeside",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_16682d60-fdda-11f1-a4bb-2bff11f7c453&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_16682d60-fdda-11f1-a4bb-2bff11f7c453&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "se NT hjemmeside"
         }
       ]
     },
@@ -95,8 +95,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_b19f7aa0-cdf0-11f1-85f0-85e94150899c&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "se kort"
         }
       ]
     },
@@ -127,8 +127,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_ee610960-f2e7-11f1-95ae-651ce1784009&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "Se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_ee610960-f2e7-11f1-95ae-651ce1784009&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_ee610960-f2e7-11f1-95ae-651ce1784009&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "Se kort"
         }
       ]
     },
@@ -159,8 +159,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
       "extraLinks": [
         {
-          "label": "se kort",
-          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json"
+          "url": "https://nt.vidi.gc2.io/api/static/nt/undefined/?state=state_snapshot_26e1d0e0-dce9-11f1-ab98-bd2d36733eff&width=1920&height=1080&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json",
+          "label": "se kort"
         }
       ]
     },
@@ -246,8 +246,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
       "extraLinks": [
         {
-          "label": "Gislum",
-          "url": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1"
+          "url": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
+          "label": "Gislum"
         }
       ]
     },
@@ -280,8 +280,8 @@ window.NT_TRAFIKINFO_DATA = {
       "staticMapUrl": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
       "extraLinks": [
         {
-          "label": "Gislum",
-          "url": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1"
+          "url": "https://nt.vidi.gc2.io/app/nt/?state=state_snapshot_a506d0d0-f2d1-11f1-95ae-651ce1784009&config=/api/v2/configuration/nt/configuration_trafikinfo_6183e61e4c148561906224.json&dps=1",
+          "label": "Gislum"
         }
       ]
     },
