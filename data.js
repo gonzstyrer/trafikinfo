@@ -1,11 +1,39 @@
-// Automatisk genereret af scripts/opdater_data.ps1 (01.01.2027 kl. 21:58 DK)
+// Automatisk genereret af scripts/opdater_data.ps1 (02.01.2027 kl. 12:42 DK)
 window.NT_TRAFIKINFO_DATA = {
-  "updatedAt": "2027-01-01T21:58:54",
-  "updatedAtLabel": "01.01.2027 kl. 21:58",
+  "updatedAt": "2027-01-02T12:42:49",
+  "updatedAtLabel": "02.01.2027 kl. 12:42",
   "sourceUrl": "https://www.ntrejse.dk/trafikinfo",
   "scheduleWindow": "06:00 - 17:00 dansk tid (hver time)",
-  "totalCount": 10,
+  "totalCount": 11,
   "items": [
+    {
+      "id": "4c37f947-dc74-4312-993a-f9a86f2eb1cd",
+      "historyReference": "73e349c9-6a47-4602-986e-11b2a8042518",
+      "title": "Forsinkelse",
+      "kommune": "Aalborg Kommune",
+      "byer": [
+        "Aalborg",
+        "Skalborg"
+      ],
+      "lat": 57.0488,
+      "lon": 9.9217,
+      "spotKey": "aalborg",
+      "spotLabel": "Aalborg",
+      "areaQuery": "Aalborg, Danmark",
+      "startDate": "2027-01-02",
+      "endDate": "2027-01-02",
+      "dateLabel": "02.01.2027",
+      "createDate": "2027-01-02T12:00:34",
+      "createDateLabel": "02.01.2027 kl. 12:00",
+      "cause": "Vejforhold/vejarbejder",
+      "routes": [
+        "1 "
+      ],
+      "info": "F&#248;lgende tur for Linje 1 er forsinket:&#160;City Syd (Aalborg) (11:31) - Liselund vendeplads (Huttel-Sørensens vej/ (12:23)",
+      "mapUrl": null,
+      "staticMapUrl": null,
+      "extraLinks": []
+    },
     {
       "id": "2789a5ee-7b05-4cfa-9f0f-ab03b3de54e6",
       "historyReference": "8cf4e633-43f6-4f0f-b26f-fc5afb885f17",
